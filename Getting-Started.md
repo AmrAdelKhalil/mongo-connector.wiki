@@ -62,3 +62,5 @@ And this is what we get back (prettified for easier reading):
     </response>
 
 You'll notice there are some fields in the resulting document that weren't in the original MongoDB document, including the fields `_ts` and `ns`. These keep track of the timestamp of the oplog entry where this document was last modified and the namespace of the MongoDB collection that holds this document, respectively. These are used internally by Mongo Connector and should not be modified or removed.
+
+Happy connecting!
