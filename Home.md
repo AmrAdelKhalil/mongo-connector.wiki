@@ -3,6 +3,7 @@ Welcome to the mongo-connector wiki! More details coming soon.
 # Topics
 
 ## Using Mongo Connector
+- [Installation](Installation)
 - Tutorial
 - Usage with authentication
 - Re-syncing the connector
