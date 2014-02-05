@@ -1,13 +1,32 @@
-This page explains how to get started replicating from MongoDB with Mongo Connector to a generic external database.
+This page explains how to get started replicating with MongoDB with Mongo Connector.
 
 1. Install Mongo Connector. [This page](Installation) explains how.
 2. Start up a MongoDB replica set. The [MongoDB Manual](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) has a thorough explanation of how to do this. For development purposes, it's probably sufficient to use a single mongod instance:
 
-        $ mongod --replSet neverUseThisInProd
+        $ mongod --replSet singleNodeRepl
         $ mongo
         > rs.initiate()
+        # MongoDB is now running on port 27017
 
-3. Start up your other database. This example will use Solr.
-4. Start up Mongo Connector:
+3. Start up your other database. This example will use Solr:
 
-        mongo-connector -m localhost:27017 -t 
+        java -jar start.jar
+        # Solr is now running on port 8983
+
+4. Start up Mongo Connector with the DocManager appropriate for your endpoint:
+
+        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
+
+At this point, Mongo Connector is tailing your MongoDB replica set's [oplog](http://docs.mongodb.org/manual/core/replica-set-oplog/) and is ready to replicate to the external database (Solr, in this example).
+
+    2014-02-03 22:24:41,016 - INFO - Beginning Mongo Connector
+    2014-02-03 22:24:42,076 - INFO - Starting new HTTP connection (1): localhost
+    2014-02-03 22:24:42,082 - INFO - Finished 'http://localhost:8983/solr/admin/luke?show=Schema&wt=json' (get) with body '' in 0.020 seconds.
+    2014-02-03 22:24:42,088 - INFO - OplogManager: Initializing oplog thread
+    2014-02-03 22:24:42,089 - INFO - MongoConnector: Starting connection thread MongoClient('localhost', 20000)
+
+When you insert documents into MongoDB, you should see log messages posted by Mongo Connector telling you that everything went ok:
+
+    2014-02-03 22:24:42,107 - INFO - Finished 'http://localhost:8983/solr/update/?commit=true' (post) with body 'u'<add><do' in 0.015 seconds.
+    2014-02-03 22:24:54,227 - INFO - Finished 'http://localhost:8983/solr/update/?commit=true' (post) with body 'u'<add><do' in 0.015 seconds.
+
