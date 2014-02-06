@@ -10,7 +10,7 @@ Welcome to the mongo-connector wiki! More details coming soon.
 
 ## Common Applications
 - [Usage with Solr](Usage with Solr)
-- Usage with ElasticSearch
+- [Usage with ElasticSearch](Usage with ElasticSearch)
 - Usage with MongoDB
 
 ## System Internals
