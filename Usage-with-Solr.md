@@ -31,3 +31,12 @@ MongoDB generally uses a field called `_id` to store unique keys in documents. S
         <field name="_id" type="string" indexed="true" stored="true" />
 
     Finally, you'll need to [reload](https://wiki.apache.org/solr/CoreAdmin#RELOAD) your Solr core.
+
+### Managing Commit Behavior
+
+A recent change to Mongo Connector disables the tool from automatically forcing a commit on every write operation. This change was made to enable the Solr administrator to configure commit behavior in [`solrconfig.xml`](http://wiki.apache.org/solr/SolrConfigXml#Update_Handler_Section) as well as increase overall performance. 
+
+Mongo Connector also provides the `--auto-commit-interval` option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
+
+    # commit every write immediately (this was the old behavior)
+    mongo-connector --auto-commit-interval=0 -d solr_doc_manager.py -t http://localhost:8983/solr
