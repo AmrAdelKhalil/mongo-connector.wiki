@@ -1,19 +1,19 @@
 This page explains how to get started replicating with MongoDB with Mongo Connector.
 
-1. Install Mongo Connector. [This page](Installation) explains how.
-2. Start up a MongoDB replica set. The [MongoDB Manual](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) has a thorough explanation of how to do this. For development purposes, it's probably sufficient to use a single mongod instance:
+1. **Install Mongo Connector.** [This page](Installation) explains how.
+2. **Start up a MongoDB replica set.** The [MongoDB Manual](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) has a thorough explanation of how to do this. For development purposes, it's probably sufficient to use a single mongod instance:
 
         $ mongod --replSet singleNodeRepl
         $ mongo
         > rs.initiate()
         # MongoDB is now running on port 27017
 
-3. Start up your other database. This example will use Solr:
+3. **Start up your other database.** This example will use Solr:
 
         java -jar start.jar
         # Solr is now running on port 8983
 
-4. Start up Mongo Connector with the DocManager appropriate for your target system:
+4. **Start up Mongo Connector with the DocManager appropriate for your target system:**
 
         mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
 
