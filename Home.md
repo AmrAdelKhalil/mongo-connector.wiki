@@ -1,4 +1,4 @@
-Welcome to the mongo-connector wiki! More details coming soon.
+Welcome to the Mongo Connector wiki! Read any of the sections below to find detailed information about the connector or its use with your system, or consult the [FAQ](FAQ) to help resolve common issues.
 
 # Topics
 
