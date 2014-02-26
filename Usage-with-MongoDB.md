@@ -11,6 +11,21 @@ This assumes you are running a replica set or sharded cluster on ports 27017 and
 - Even though replication is mongo-to-mongo, Mongo Connector still needs to insert the `_ts` and `ns` fields in order to handle rollbacks and provide renaming features.
 - Mongo Connector is "upsert only." This means that when a document is updated, the original document is overwritten with the latest version of that document on the source cluster. **This is not the normal behavior of MongoDB replication**, and it can result in short-lived discrepancies between the source and target MongoDB clusters.
 
-### Comparison to other Tools
+### Comparison to Other Tools
 
-TODO!
+MongoDB comes with several other tools that can be helpful in certain situations where Mongo Connector may also apply. These tools include:
+
+- [mongodump](http://docs.mongodb.org/manual/reference/program/mongodump/)
+- [mongorestore](http://docs.mongodb.org/manual/reference/program/mongorestore/#bin.mongorestore)
+- [mongooplog](http://docs.mongodb.org/manual/reference/program/mongooplog/)
+
+For backup purposes, these tools work fine and are probably a lot faster than Mongo Connector. Furthermore, MongoDB Inc. officially supports their use (mongo-connector is not "officially supported"), and they may have fewer bugs. It's even possible to backup or move data from one MongoDB cluster to another without downtime using filesystem snapshots and mongooplog. However, there are certain situations where Mongo Connector really excels. Some of these are:
+
+- Needing to replicate to a system other than MongoDB
+- Needing to backup or move data from a MongoDB cluster without downtime, and filesystem snapshots aren't an option
+- Targeting specific namespaces for live replication
+- Replicating to multiple targets with one tool
+- Migrating databases or collections to have different names without downtime
+
+**The takeaway**: Consider your options first before committing to a solution for just moving data around. 
+
