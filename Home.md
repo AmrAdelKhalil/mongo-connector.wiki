@@ -18,5 +18,5 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 - Handling rollbacks
 
 ## Development
-- Writing your own DocManager
+- [Writing Your Own DocManager](Writing Your Own DocManager)
 - Running the tests
