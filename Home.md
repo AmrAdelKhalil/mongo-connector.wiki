@@ -19,4 +19,4 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 
 ## Development
 - [Writing Your Own DocManager](Writing Your Own DocManager)
-- Running the tests
+- [Running the tests](Running the tests)
