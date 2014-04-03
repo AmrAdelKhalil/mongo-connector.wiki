@@ -14,7 +14,7 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 - [Usage with MongoDB](Usage with MongoDB)
 
 ## System Internals
-- System overview
+- [System Overview](System Overview)
 - Handling rollbacks
 
 ## Development
