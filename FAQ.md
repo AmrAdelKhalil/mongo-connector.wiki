@@ -12,4 +12,4 @@ Instead, Mongo Connector provides the `--batch-size` option with which you can s
 
 Documents that are missing or have additional fields to the Solr collection schema cannot be inserted, and Solr will log an exception. Thus, Mongo Connector tries to read your Solr collection's schema prior to replicating any operations to Solr in order to avoid sending invalid requests. Documents replicated to Solr from MongoDB may need to be altered to remove fields that aren't in the schema, and the result may look as if your documents are missing certain fields.
 
-The solution to this is to update your [`schema.xml`](http://wiki.apache.org/solr/SchemaXml) file and [reload])https://wiki.apache.org/solr/CoreAdmin#RELOAD) the relevant Solr cores.
+The solution to this is to update your [`schema.xml`](http://wiki.apache.org/solr/SchemaXml) file and [reload](https://wiki.apache.org/solr/CoreAdmin#RELOAD) the relevant Solr cores.
