@@ -8,7 +8,7 @@ This assumes you are running a replica set or sharded cluster on ports 27017 and
 
 ### Important Notes
 
-- Even though replication is mongo-to-mongo, Mongo Connector still needs to insert the `_ts` and `ns` fields in order to handle rollbacks and provide renaming features.
+- Even though replication is mongo-to-mongo, Mongo Connector still needs to insert the `_ts` and `ns` fields in order to handle rollbacks and provide renaming features. **Note**: in version 1.3, the `_ts` and `ns` will not appear in replicated documents and is instead stored in the `__mongo_connector` database. This is true as of commit [b10b94f3ec3d1bc104d807ac7b8e61aabaa120d8](https://github.com/10gen-labs/mongo-connector/commit/b10b94f3ec3d1bc104d807ac7b8e61aabaa120d8).
 - Mongo Connector is "upsert only." This means that when a document is updated, the original document is overwritten with the latest version of that document on the source cluster. **This is not the normal behavior of MongoDB replication**, and it can result in short-lived discrepancies between the source and target MongoDB clusters.
 
 ### Comparison to Other Tools
@@ -27,5 +27,5 @@ For backup purposes, these tools work fine and are probably a lot faster than Mo
 - Replicating to multiple targets with one tool
 - Migrating databases or collections to have different names without downtime
 
-**The takeaway**: Consider your options first before committing to a solution for just moving data around. 
+**The take-away**: Consider your options first before committing to a solution for just moving data around. 
 
