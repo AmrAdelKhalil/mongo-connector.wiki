@@ -2,6 +2,8 @@ This page describes how to run the tests under supported versions of Python. The
 
     git clone https://github.com/10gen-labs/mongo-connector.git
 
+### Test suite structure
+
 All the tests live in the `tests` directory. Here is an overview of what's in each test module:
 
 - `setup_cluster.py` does not contain any tests, but contains tools for setting up and tearing down the MongoDB clusters used in the tests.
@@ -18,7 +20,9 @@ All the tests live in the `tests` directory. Here is an overview of what's in ea
 - `test_synchronizer.py` also tests OplogThread running with a dummy DocManager
 - `test_util.py` contains unit tests for mongo-connector utilities
 
-While the tests take care of setting up and tearing down MongoDB clusters on their own, the Solr and ElasticSearch tests require Solr and ElasticSearch to be running, respectively.
+### Running tests on the command-line
+
+While the tests take care of setting up and tearing down MongoDB clusters on their own, the Solr and ElasticSearch tests require Solr and ElasticSearch to be running, respectively. Make sure to start these before doing a full test run!
 
 You can run all the tests with one command (this works in all supported Python versions):
 
@@ -31,3 +35,7 @@ In addition, you can be more selective with which tests you run (in Python > 2.6
 Or if you only wanted to test the `remove` method of the Solr DocManager:
 
     python -m unittest tests.test_solr_doc_manager.TestSolrDocManager.test_remove
+
+### Error messages
+
+Some of the tests are meant to generate lots of `ERROR`-level log messages, especially the rollback tests. mongo-connector logs exceptions it encounters while iterating the cursor in the oplog, so we see these in the console output while MongoDB clusters are being torn apart in the tests. As long as all the tests pass with an `OK` message, all is well.
