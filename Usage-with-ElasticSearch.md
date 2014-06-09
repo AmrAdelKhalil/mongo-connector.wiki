@@ -6,6 +6,12 @@ Mongo Connector can replicate to ElasticSearch using the Elastic DocManager. The
 
 This assumes there is a MongoDB replica set running on port 27017 and that ElasticSearch is running on port 9200 both on the local machine.
 
+### Elasticsearch Indexes, Mappings, and Types
+
+Mongo-connector gives each MongoDB collection its own index in Elasticsearch. For example, documents from the collection `kittens` in the database `animals` will put into the `animals.kittens` index in Elasticsearch.
+
+The `type` for every document is `string`. Thus, you can create [mappings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/mapping.html) for the `string` type for each index, named after the MongoDB database and collection names as described above. There may be an effort soon to determine or generate a `type` for each collection dynamically and to have collections within the same database share the same Elasticsearch index.
+
 ### Managing Refresh Behavior
 
 A recent change to Mongo Connector disables the tool from automatically forcing a refresh on every write operation. This change was made to enable the Elasticsearch administrator to configure refresh behavior as increase overall performance. You can configure how often Elasticsearch indexes are refreshed either by changing the `refresh_interval` in the [index module settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index-modules.html) or [index settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/indices-update-settings.html).
