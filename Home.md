@@ -6,7 +6,7 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 - [Installation](Installation)
 - [Getting Started](Getting Started)
 - [Usage with Authentication](Usage with Authentication)
-- Re-syncing the connector
+- [Re-syncing the connector](Resyncing the Connector)
 
 ## Common Applications
 - [Usage with Solr](Usage with Solr)
