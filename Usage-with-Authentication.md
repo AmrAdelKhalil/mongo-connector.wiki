@@ -1,4 +1,4 @@
-mongo-connector currently supports only the [MONGODB-CR](http://docs.mongodb.org/manual/core/authentication/#mongodb-cr-authentication) ("challenge-response") authentication mechanism. This is the default way of authenticating in MongoDB. This page explains how to use authentication with mongo-connector and assumes you already have a replica set or sharded cluster running with auth enabled. For detailed instructions on how to do this, please visit the [MongoDB Authentication Manual](http://docs.mongodb.org/manual/core/authentication/).
+Mongo Connector fully supports the [MONGODB-CR](http://docs.mongodb.org/manual/core/authentication/#mongodb-cr-authentication) ("challenge-response") authentication mechanism. This is the default way of authenticating in MongoDB. This page explains how to use authentication with mongo-connector and assumes you already have a replica set or sharded cluster running with auth enabled. For detailed instructions on how to do this, please visit the [MongoDB Authentication Manual](http://docs.mongodb.org/manual/core/authentication/).
 
 There are two ways to authenticate a user to MongoDB: providing the password on the command-line (not recommended) or using a [keyfile](http://docs.mongodb.org/manual/tutorial/generate-key-file/).
 
@@ -20,3 +20,6 @@ Using a keyfile is much safer than providing a plaintext password on the command
 
 Note that mongo-connector currently only authenticates as a single user, the "admin user". Although this user doesn't actually need to be the superuser for your mongodb cluster, this user needs to be able to query the `oplog.rs` collection as well as any namespaces provided in `--namespace-set`. If no `--namespace-set` is provided, the user needs to be able to query every collection.
 
+### Using Other Authentication Mechanisms
+
+Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) can be provided to the `-m` option of Mongo Connector, Mongo Connector also supports any connection type that can be expressed in the URI. This includes support for the `authMechanism`, `authSource`, and `gssapiServiceName` connection arguments. Mongo Connector can also use SSL via the connection string but cannot currently validate x509 certificates. See [authentication options](http://docs.mongodb.org/manual/reference/connection-string/#authentication-options) in the _MongoDB Manual_ for details. 
