@@ -38,5 +38,5 @@ Mongo Connector does not force a commit on every write operation; rather, a Solr
 
 Mongo Connector also provides the `--auto-commit-interval` option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
-    # commit every write immediately (this was the old behavior)
+    # commit every write immediately
     mongo-connector --auto-commit-interval=0 -d solr_doc_manager.py -t http://localhost:8983/solr
