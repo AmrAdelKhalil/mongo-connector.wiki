@@ -1,4 +1,10 @@
-The oplog progress file keeps track of the latest oplog entry seen for each replica set to which Mongo Connector is connected.
+The oplog progress file keeps track of the latest oplog entry seen for each replica set to which Mongo Connector is connected. Mongo Connector uses this file to decide, for each replica set to which it is connected, where to begin reading the oplog.
+
+### Collection Dumps
+
+When the oplog progress file cannot be found, or if it is empty, Mongo Connector will begin pulling data from all MongoDB collections (or the ones given in `--namespace-set`) in the "collection dump" phase. The oplog progress file is then updated with the most recent timestamp from before the dump happened. Mongo Connector then applies all oplog operations from before the dump, so that the copied documents will be up-to-date with what's on MongoDB.
+
+We can force a collection dump to happen, therefore, by specifying an empty or non-existent file with the `--oplog-ts` option.
 
 ### Format
 
@@ -12,6 +18,23 @@ For a sharded cluster, there is one such entry for each replica set shard:
 
 ### Creation and Update
 
-The oplog progress file is created as the final step of Mongo Connector's initialization and happens with or without a collection dump. The progress file is updated thereafter at the following times:
+The oplog progress file is created as the final step of Mongo Connector's initialization and happens with or without a collection dump. The main thread of the connector monitors the progress of each oplog-tailing thread, updating the progress file once per second. Oplog-tailing threads publish their progress at the following times:
 
-// TODO
+- After every `--batch-size` oplog records processed
+- After processing all available oplog records
+- When an oplog-tailing thread's connection to MongoDB is interrupted
+- Immediately upon startup (progress is reported as most recent oplog record)
+- Immediately after a rollback
+
+__Note__: Each time before the main thread writes to the progress file, it creates a backup copy of the progress file with the same name with ".backup" appended to it.
+
+#### Creating an Oplog Progress File
+
+Creating an oplog progress file starting at the most recent oplog record can be useful if your previous progress file is accidentally deleted or somehow becomes corrupted. You can force Mongo Connector to create an oplog progress file containing the most recent oplog record using the following method:
+
+1. Stop Mongo Connector, if it is running.
+2. Start Mongo Connector again with:
+    - `--oplog-ts` pointing to an empty or non-existent file
+    - `--no-dump` so that Mongo Connector will not attempt to copy data.
+3. Stop Mongo Connector.
+4. Restart Mongo Connector with your usual options, and make sure to point `--oplog-ts` at the new progress file.
