@@ -34,7 +34,7 @@ __Note__: Each time before the main thread writes to the progress file, it creat
 
 #### Creating an Oplog Progress File
 
-Creating an oplog progress file starting at the most recent oplog record can be useful if your previous progress file is accidentally deleted or somehow becomes corrupted. You should only do this if you're confident that Mongo Connector has successfully replicated all operations up to that point, otherwise you should re-sync the connector by deleting the file and restarting `mongo-connector`. You can force Mongo Connector to create an oplog progress file containing the most recent oplog record using the following method:
+Creating an oplog progress file starting at the most recent oplog record is can be useful if your previous progress file is accidentally deleted or somehow becomes corrupted, or if you are affected by the change in oplog progress file format when connected to a sharded cluster. You should only do this if you're confident that Mongo Connector has successfully replicated all operations up to that point, otherwise you should re-sync the connector by deleting the file and restarting `mongo-connector`. You can force Mongo Connector to create an oplog progress file containing the most recent oplog record using the following method:
 
 1. Stop Mongo Connector, if it is running.
 2. Start Mongo Connector again with:
