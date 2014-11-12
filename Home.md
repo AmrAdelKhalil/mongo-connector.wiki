@@ -15,6 +15,7 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 
 ## System Internals
 - [System Overview](System Overview)
+- [Oplog Progress File](Oplog Progress File)
 - Handling rollbacks
 
 ## Development
