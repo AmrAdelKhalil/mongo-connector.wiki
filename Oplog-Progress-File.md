@@ -2,7 +2,7 @@ The oplog progress file keeps track of the latest oplog entry seen for each repl
 
 ### Nota Bene
 
-The format for oplog progress files was recently changed for sharded clusters. This was to fix a bug where Mongo Connector was unable to parse the progress file, and thus would raise an Exception instead of begin tailing the oplog at the proper place. This change does _not_ affect users who have only run the connector against replica sets. Users who run against sharded clusters will need to allow Mongo Connector to create a new oplog progress file by following the steps in the [Creating an Oplog Progress File](#creatinganoplogprogressfile) section.
+The format for oplog progress files was recently changed for sharded clusters. This was to fix a bug where Mongo Connector was unable to parse the progress file, and thus would raise an Exception instead of begin tailing the oplog at the proper place. This change does _not_ affect users who have only run the connector against replica sets. Users who run against sharded clusters will need to allow Mongo Connector to create a new oplog progress file by following the steps in the [Creating an Oplog Progress File](#creating-an-oplog-progress-file) section.
 
 ### Collection Dumps and the Oplog Progress File
 
