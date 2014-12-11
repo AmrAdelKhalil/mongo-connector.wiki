@@ -22,4 +22,18 @@ Note that mongo-connector currently only authenticates as a single user, the "ad
 
 ### Using Other Authentication Mechanisms
 
-Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) can be provided to the `-m` option of Mongo Connector, Mongo Connector also supports any connection type that can be expressed in the URI. This includes support for the `authMechanism`, `authSource`, and `gssapiServiceName` connection arguments. Mongo Connector can also use SSL via the connection string but cannot currently validate x509 certificates. See [authentication options](http://docs.mongodb.org/manual/reference/connection-string/#authentication-options) in the _MongoDB Manual_ for details. 
+Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) can be provided to the `-m` option of Mongo Connector, Mongo Connector also supports any connection type that can be expressed in the URI. This includes support for the `authMechanism`, `authSource`, and `gssapiServiceName` connection arguments. Mongo Connector can also use SSL via the connection string but cannot currently validate x509 certificates. See [authentication options](http://docs.mongodb.org/manual/reference/connection-string/#authentication-options) in the _MongoDB Manual_ for details.
+
+#### Examples
+
+- Authenticate with a username and password using the default MONGODB-CR (pre-MongoDB 2.8) or SCRAM-SHA-1 (2.8+) mechanisms:
+
+        mongo-connector -m mongodb://username:password@localhost:27017 ...
+
+- Authenticate using Kerberos (requires the [`pykerberos`](https://pypi.python.org/pypi/pykerberos) package to be installed):
+
+        mongo-connector -m mongodb://user@REALM.COM@localhost/?authMechanism=GSSAPI&authSource=$external&gssapiServiceName=mongodb ...
+
+- Authenticate using the default mechanism over SSL:
+
+        mongo-connector -m mongodb://username:password@localhost:27017/?ssl=true
