@@ -1,6 +1,6 @@
 Mongo Connector fully supports the [MONGODB-CR](http://docs.mongodb.org/manual/core/authentication/#mongodb-cr-authentication) ("challenge-response") authentication mechanism for MongoDB < 2.8 and SCRAM-SHA-1 (the new default auth mechanism) on MongoDB 2.8 and above. This is the default way of authenticating in MongoDB. This page explains how to use authentication with mongo-connector and assumes you already have a replica set or sharded cluster running with auth enabled. For detailed instructions on how to do this, please visit the [MongoDB Authentication Manual](http://docs.mongodb.org/manual/core/authentication/).
 
-There are two ways to authenticate a user to MongoDB: providing the password on the command-line (not recommended) or using a [keyfile](http://docs.mongodb.org/manual/tutorial/generate-key-file/).
+There are two ways to authenticate a user to MongoDB: providing the password on the command-line (not recommended) or using a password file.
 
 #### Providing a Password
 
@@ -10,13 +10,16 @@ Providing the password on the command-line is __not recommended__, since it will
                     --admin-username <administrator username> \
                     --password <administrator password>
 
-#### Providing a Keyfile
+#### Providing a Password File
 
-Using a keyfile is much safer than providing a plaintext password on the command-line. If your keyfile is called `mongodb.key`, you can use that keyfile with mongo-connector as follows:
+Using a password file is much safer than providing a plaintext password on the command-line, since the password won't be revealed by tools like `ps` on Linux. If you have a user `user` with a password `password`, you can set up a password file to use with Mongo Connector as follows:
+
+    # Create password file. Use -n to prevent a trailing newline from being written.
+    echo -n 'password' > passwordfile
 
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager.py \
                     --admin-username <administrator username>
-                    --password-file mongodb.key
+                    --password-file passwordfile
 
 Note that mongo-connector currently only authenticates as a single user, the "admin user". Although this user doesn't actually need to be the superuser for your mongodb cluster, this user needs to be able to query the `oplog.rs` collection as well as any namespaces provided in `--namespace-set`. If no `--namespace-set` is provided, the user needs to be able to query every collection.
 
