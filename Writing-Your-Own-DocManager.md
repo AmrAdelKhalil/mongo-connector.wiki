@@ -1,4 +1,4 @@
-This page details how to write your own `DocManager` class, which allows you to replicate CRUD operations from MongoDB to another indexing system. The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from `DocManagerBase`:
+This page details how to write your own `DocManager` class, which allows you to replicate CRUD operations from MongoDB to another indexing system. The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/10gen-labs/mongo-connector/blob/2.0-dev/mongo_connector/doc_managers/doc_manager_base.py):
 
     # filename: my_doc_manager.py
 
@@ -29,7 +29,7 @@ There are a number of methods that need to be defined within this class. They ar
 
 3. `upsert(self, doc, namespace, timestamp)`
 
-    This should upsert (i.e., insert or write over) the document provided in the `doc` parameter. `doc` is the full document to be upserted. `namespace` and `timestamp` are the namespace (i.e., database + '.' + collection) and Timestamp of the oplog record that caused this event.
+    This should upsert (i.e., insert or write over) the document provided in the `doc` parameter. `doc` is the full document to be upserted. `namespace` and `timestamp` are the namespace (i.e., database + '.' + collection) and [Timestamp](http://api.mongodb.org/python/current/api/bson/timestamp.html?highlight=timestamp#bson.timestamp.Timestamp) of the oplog record that caused this event.
 
 4. `bulk_upsert(self, docs, namespace, timestamp)`
 
