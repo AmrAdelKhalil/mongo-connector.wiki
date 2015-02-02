@@ -17,7 +17,7 @@ This page explains how to get started replicating with MongoDB with Mongo Connec
 
         mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
 
-old usage (before 2.0 release):
+    old usage (before 2.0 release):
 
         mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
 
