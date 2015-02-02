@@ -1,6 +1,6 @@
 This page details how to write your own `DocManager` class, which allows you to replicate CRUD operations from MongoDB to another indexing system.
 
-## Step 1: Write the Code
+### Step 1: Write the Code
 
 The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/10gen-labs/mongo-connector/blob/2.0-dev/mongo_connector/doc_managers/doc_manager_base.py):
 
@@ -61,7 +61,7 @@ There are a number of methods that need to be defined within this class. They ar
     
 It might be helpful to see an example implementation of a `DocManager`. For this, we recommend taking a look at [`doc_manager_simulator.py`](https://github.com/10gen-labs/mongo-connector/blob/master/mongo_connector/doc_managers/doc_manager_simulator.py), which is used in the test suite to mock replicating CRUD operations.
 
-## Step 2: Distribute your DocManager
+### Step 2: Distribute your DocManager
 
 You don't need to make a pull request to this project in order for users to be able to use your DocManager. You can distribute your DocManager on [PyPI](https://pypi.python.org/pypi) separately as its own package, and users can install it alongside Mongo Connector, referencing it on the command line like any of the built-in DocManagers. All you need to do is:
 
