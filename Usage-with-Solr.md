@@ -2,6 +2,10 @@
 
 Mongo Connector can replicate to the Solr search engine using the Solr DocManager. The most basic usage is the following:
 
+    mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
+
+old usage (before 2.0 release):
+
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d <your-doc-manager-folder>/solr_doc_manager.py
 
 This assumes there is a MongoDB [replica set](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) running on port 27017 and that Solr is running on port 8983 both on the local machine.
@@ -39,4 +43,4 @@ Mongo Connector does not force a commit on every write operation; rather, a Solr
 Mongo Connector also provides the `--auto-commit-interval` option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
     # commit every write immediately
-    mongo-connector --auto-commit-interval=0 -d solr_doc_manager.py -t http://localhost:8983/solr
+    mongo-connector --auto-commit-interval=0 -d solr_doc_manager -t http://localhost:8983/solr
