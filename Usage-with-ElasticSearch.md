@@ -2,6 +2,10 @@
 
 Mongo Connector can replicate to ElasticSearch using the Elastic DocManager. The most basic usage is the following:
 
+    mongo-connector -m localhost:27017 -t localhost:9200 -d elastic_doc_manager
+
+old usage (before 2.0 release):
+
     mongo-connector -m localhost:27017 -t localhost:9200 -d <your-doc-manager-folder>/elastic_doc_manager.py
 
 This assumes there is a MongoDB replica set running on port 27017 and that ElasticSearch is running on port 9200 both on the local machine.
@@ -38,4 +42,4 @@ A recent change to Mongo Connector disables the tool from automatically forcing 
 Mongo Connector also provides the `--auto-commit-interval` option to override any configuration in Elasticsearch, though configuring refresh behavior in Elasticsearch should be preferred to this option. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
     # commit every write immediately (this was the old behavior)
-    mongo-connector --auto-commit-interval=0 -d elastic_doc_manager.py -t localhost:9200
+    mongo-connector --auto-commit-interval=0 -d elastic_doc_manager -t localhost:9200
