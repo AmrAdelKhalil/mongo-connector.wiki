@@ -1,4 +1,8 @@
-This page details how to write your own `DocManager` class, which allows you to replicate CRUD operations from MongoDB to another indexing system. The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/10gen-labs/mongo-connector/blob/2.0-dev/mongo_connector/doc_managers/doc_manager_base.py):
+This page details how to write your own `DocManager` class, which allows you to replicate CRUD operations from MongoDB to another indexing system.
+
+## Step 1: Write the Code
+
+The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/10gen-labs/mongo-connector/blob/2.0-dev/mongo_connector/doc_managers/doc_manager_base.py):
 
     # filename: my_doc_manager.py
 
@@ -56,3 +60,20 @@ There are a number of methods that need to be defined within this class. They ar
     This optional method processes an arbitrary database command in the oplog. `doc` is the command document itself. `namespace` is the **original** namespace the command was performed on, without any namespace mappings applied. This is contrary to how the other methods work! This is so that your DocManager has maximum flexibility in how to deal with the command.
     
 It might be helpful to see an example implementation of a `DocManager`. For this, we recommend taking a look at [`doc_manager_simulator.py`](https://github.com/10gen-labs/mongo-connector/blob/master/mongo_connector/doc_managers/doc_manager_simulator.py), which is used in the test suite to mock replicating CRUD operations.
+
+## Step 2: Distribute your DocManager
+
+You don't need to make a pull request to this project in order for users to be able to use your DocManager. You can distribute your DocManager on [PyPI](https://pypi.python.org/pypi) separately as its own package, and users can install it alongside Mongo Connector, referencing it on the command line like any of the built-in DocManagers. All you need to do is:
+
+1. Create the project directory structure to mirror that of the built-in DocManagers like this:
+
+        mongo_connector/doc_managers/your_custom_doc_manager.py
+
+2. Put the following in your `mongo_connector/doc_managers/__init__.py`:
+
+        from pkgutil import extend_path
+        __path__ = extend_path(__path_, __name__)
+
+3. If you want to distribute this on PyPI, you'll probably want to add a README.rst and a setup.py to install your `mongo_connector` package.
+
+That's it! Install your DocManager and test it with `mongo-connector -d your_custom_doc_manager`. No ".py" at the end; Mongo Connector will find the correct file just from the module name.
