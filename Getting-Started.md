@@ -15,6 +15,10 @@ This page explains how to get started replicating with MongoDB with Mongo Connec
 
 4. **Start up Mongo Connector with the DocManager appropriate for your target system:**
 
+        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
+
+old usage (before 2.0 release):
+
         mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
 
 At this point, Mongo Connector is tailing your MongoDB replica set's [oplog](http://docs.mongodb.org/manual/core/replica-set-oplog/) and is ready to replicate to the external database (Solr, in this example).
@@ -61,6 +65,6 @@ And this is what we get back (prettified for easier reading):
       </result>
     </response>
 
-You'll notice there are some fields in the resulting document that weren't in the original MongoDB document, including the fields `_ts` and `ns`. These keep track of the timestamp of the oplog entry where this document was last modified and the namespace of the MongoDB collection that holds this document, respectively. These are used internally by Mongo Connector and should not be modified or removed.
+In Solr, you'll notice there are some fields in the resulting document that weren't in the original MongoDB document, including the fields `_ts` and `ns`. Other DocManagers keep track of this information, too, but might keep it someplace else. These data track of the timestamp of the oplog entry where this document was last modified and the namespace of the MongoDB collection that holds this document, respectively. These are used internally by Mongo Connector and should not be modified or removed.
 
 Happy connecting!
