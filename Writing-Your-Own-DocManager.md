@@ -72,7 +72,7 @@ You don't need to make a pull request to this project in order for users to be a
 2. Put the following in your `mongo_connector/doc_managers/__init__.py`:
 
         from pkgutil import extend_path
-        __path__ = extend_path(__path_, __name__)
+        __path__ = extend_path(__path__, __name__)
 
 3. If you want to distribute this on PyPI, you'll probably want to add a README.rst and a setup.py to install your `mongo_connector` package.
 
