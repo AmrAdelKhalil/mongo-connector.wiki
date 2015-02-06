@@ -219,7 +219,7 @@ _Command-line equivalent: `-g`, `--dest-namespace-set`_
 
 _Default: no mapping_
 
-Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur.
+Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively at the destination according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur.
 
 Note that when replicating to Elasticsearch, the MongoDB database name, which will become the Elasticsearch index name, is always made lowercase.
 
