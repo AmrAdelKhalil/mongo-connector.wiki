@@ -1,4 +1,4 @@
-This page explains how to get started replicating with MongoDB with Mongo Connector.
+This page explains how to get started using Mongo Connector to replicate operations from a MongoDB replica set.
 
 1. **Install Mongo Connector.** [This page](Installation) explains how.
 2. **Start up a MongoDB replica set.** The [MongoDB Manual](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) has a thorough explanation of how to do this. For development purposes, it's probably sufficient to use a single mongod instance:
@@ -19,7 +19,7 @@ This page explains how to get started replicating with MongoDB with Mongo Connec
 
     old usage (before 2.0 release):
 
-        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
+        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
 
 At this point, Mongo Connector is tailing your MongoDB replica set's [oplog](http://docs.mongodb.org/manual/core/replica-set-oplog/) and is ready to replicate to the external database (Solr, in this example).
 
