@@ -29,7 +29,7 @@ There are a number of methods that need to be defined within this class. They ar
 
 2. `stop(self)`
 
-    This method is called to stop the DocManager. If you started any threads threads to take care of auto commit, for example, this is the place to `join()` them.
+    This method is called to stop the DocManager. If you started any threads to take care of auto commit, for example, this is the place to `join()` them.
 
 3. `upsert(self, doc, namespace, timestamp)`
 
