@@ -154,7 +154,7 @@ This option only applies if `logging.type` is "syslog".
 
 _Command-line equivalent: `-a`, `--admin-username`_
 
-_Default: <no default>_
+_Default: (no default)_
 
 The username that Mongo Connector should use to log into MongoDB.
 
@@ -162,7 +162,7 @@ The username that Mongo Connector should use to log into MongoDB.
 
 _Command-line equivalent: `-p`, `--password`_
 
-_Default: <no default>_
+_Default: (no default)_
 
 The password for `authentication.adminUsername`. This option is exlusive with `authentication.passwordFile`.
 
@@ -170,7 +170,7 @@ The password for `authentication.adminUsername`. This option is exlusive with `a
 
 _Command-line equivalent: `-f`, `--password-file`_
 
-_Default: <no default>_
+_Default: (no default)_
 
 A path to a file that contains the password for `authentication.adminUsername`. This option is exlusive with `authentication.password`.
 
@@ -180,7 +180,7 @@ A path to a file that contains the password for `authentication.adminUsername`. 
 
 _Command-line equivalent: `--ssl-certfile`_
 
-_Default: <no default>_
+_Default: (no default)_
 
 A path to the SSL certificate that Mongo Connector should use to identify the local connection to MongoDB.
 
@@ -188,7 +188,7 @@ A path to the SSL certificate that Mongo Connector should use to identify the lo
 
 _Command-line equivalent: `--ssl-keyfile`_
 
-_Default: <no default>_
+_Default: (no default)_
 
 A path to the private key for `ssl.sslCertfile`. This option isn't necessary if `ssl.sslCertfile` already has the private key included.
 
@@ -251,7 +251,7 @@ Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc
 _Command-line equivalent: `-t`, `--target-url`_
 
 
-_Default: <no default>_
+_Default: (no default)_
 
 URL to pass to the DocManager. For example, this should point to the base REST endpoint for a Solr core, or should be a MongoDB connection string, or the base REST endpoint for Elasticsearch.
 
