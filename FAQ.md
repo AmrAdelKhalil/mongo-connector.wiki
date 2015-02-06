@@ -30,7 +30,7 @@ Mongo Connector creates a `mongodb_meta` index in Elasticsearch in order to keep
 
 ### Why are my documents empty in Elasticsearch? Why are updates not happening in Elasticsearch?
 
-Mongo Connector needs `_source` to be enabled in order to apply update operations. Make sure that you have this enabled.
+Mongo Connector needs [`_source`](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/mapping-source-field.html) to be enabled in order to apply update operations. Make sure that you have this enabled.
 
 ### How many threads does Mongo Connector start?
 
