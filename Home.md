@@ -5,6 +5,7 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 ## Using Mongo Connector
 - [Installation](Installation)
 - [Getting Started](Getting Started)
+- [Configuration File](Configuration File)
 - [Usage with Authentication](Usage with Authentication)
 - [Re-syncing the connector](Resyncing the Connector)
 
