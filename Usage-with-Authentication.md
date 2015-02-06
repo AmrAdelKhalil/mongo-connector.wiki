@@ -1,14 +1,16 @@
 Mongo Connector supports all authentication mechanisms provided by MongoDB. By default, Mongo Connector will use the [MONGODB-CR](http://docs.mongodb.org/manual/core/authentication/#mongodb-cr-authentication) ("challenge-response") authentication mechanism for MongoDB < 2.8 and SCRAM-SHA-1 (the new default auth mechanism) on MongoDB 2.8 and above. This is the default way of authenticating in MongoDB. This page explains how to use authentication with mongo-connector and assumes you already have a replica set or sharded cluster running with auth enabled. For detailed instructions on how to do this, please visit the [MongoDB Authentication Manual](http://docs.mongodb.org/manual/core/authentication/).
 
-There are two ways to authenticate a user to MongoDB: providing the password on the command-line (not recommended) or using a password file.
+There are two ways to provide the password for the Mongo Connector's user: on the command line/configuration file, or in a separate password file.
 
 #### Providing a Password
 
 Providing the password on the command-line is __not recommended__, since it will be visible when listing processes (e.g., with `ps` on linux). However, it can be useful for testing. Basic usage is as follows:
 
-    mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager.py \
+    mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager \
                     --admin-username <administrator username> \
                     --password <administrator password>
+
+Alternatively, you may specify the password in Mongo Connector's [configuration file](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-File) under [`authentication.password`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-File#authenticationpassword). This will keep it safe from programs like `ps`.
 
 #### Providing a Password File
 
