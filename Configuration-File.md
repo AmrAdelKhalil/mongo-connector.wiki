@@ -68,16 +68,16 @@ _Command-line equivalent: `--logfile-when`_
 _Default: midnight_
 
 The type of period defining when Mongo Connector should rotate its log file. This must be one of:
-- S (second)
-- M (minute)
-- H (hour)
-- D (day)
-- W0 - W6 (days of the week, numbered 0 - 6)
-- midnight
+- **S** (second)
+- **M** (minute)
+- **H** (hour)
+- **D** (day)
+- **W0 - W6** (days of the week, numbered 0 - 6)
+- **midnight**
+
+For more details, see the Python documentation for [`TimedRotatingFileHandler`](https://docs.python.org/2/library/logging.handlers.html\?highlight=watchedfilehandler\#timedrotatingfilehandler)
 
 This option only applies if `logging.type` is "file".
-
-TODO: link to documentation
 
 #### `logging.rotationInterval`
 
@@ -86,4 +86,143 @@ _Default: 1_
 
 How frequently the log file should be rotated. Specifically, how many units of `logging.rotationWhen` should occur before rotation.
 
+For more details, see the Python documentation for [`TimedRotatingFileHandler`](https://docs.python.org/2/library/logging.handlers.html\?highlight=watchedfilehandler\#timedrotatingfilehandler)
+
 This option only applies if `logging.type` is "file".
+
+#### `logging.rotationBackups`
+
+_Command-line equivalent: `--logfile-backups`_
+_Default: 7_
+
+How many rotated log files to keep around.
+
+This option only applies if `logging.type` is "file".
+
+#### `logging.host`
+
+_Command-line equivalent: `--syslog-host`_
+_Default: localhost:512_
+
+Address of the syslog. This can inlude a host and port like "localhost:512" or, on Unix/Linux, be a Unix domain socket such as "/dev/log".
+
+This option only applies if `logging.type` is "syslog".
+
+#### `logging.facility`
+
+_Command-line equivalent: `--syslog-facility`_
+_Default: user_
+
+The syslog facility to use.
+
+This option only applies if `logging.type` is "syslog".
+
+#### `authentication.adminUsername`
+
+_Command-line equivalent: `-a`, `--admin-username`_
+_Default: <no default>_
+
+The username that Mongo Connector should use to log into MongoDB.
+
+#### `authentication.password`
+
+_Command-line equivalent: `-p`, `--password`_
+_Default: <no default>_
+
+The password for `authentication.adminUsername`. This option is exlusive with `authentication.passwordFile`.
+
+#### `authentication.passwordFile`
+
+_Command-line equivalent: `-f`, `--password-file`_
+_Default: <no default>_
+
+A path to a file that contains the password for `authentication.adminUsername`. This option is exlusive with `authentication.password`.
+
+#### `ssl.sslCertfile`
+
+_Command-line equivalent: `--ssl-certfile`_
+_Default: <no default>_
+
+A path to the SSL certificate that Mongo Connector should use to identify the local connection to MongoDB.
+
+#### `ssl.sslKeyfile`
+
+_Command-line equivalent: `--ssl-keyfile`_
+_Default: <no default>_
+
+A path to the private key for `ssl.sslCertfile`. This option isn't necessary if `ssl.sslCertfile` already has the private key included.
+
+#### `ssl.sslCertificatePolicy`
+
+_Command-line equivalent: `--ssl-certificate-policy`
+_Default: ignored_
+
+Policy for validating SSL certificates provided from the other end of the connection (i.e., to MongoDB). Must be one of:
+- **required** - Require and validate the remote certificate.
+- **optional** - Validate the remote certificate only if one is provided.
+- **ignored** - Remote SSL certificates are ignored completely.
+
+#### `fields`
+
+_Command-line equivalent: `-i`, `--fields`_
+_Default: all fields_
+
+Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included.
+
+#### `namespaces.include`
+
+_Command-line equivalent: `-n`, `--namespace-set`_
+_Default: all namespaces_
+
+Comma-separated list of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections.
+
+#### `namespaces.mapping`
+
+_Command-line equivalent: `-g`, `--dest-namespace-set`_
+_Default: no mapping_
+
+Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur.
+
+Note that when replicating to Elasticsearch, the MongoDB database name, which will become the Elasticsearch index name, is always made lowercase.
+
+#### `namespaces.gridfs`
+
+_Command-line equivalent: `--gridfs-set`_
+_Default: empty_
+
+Comma-separated list of GridFS root collections. For example, if GridFS metadata is stored in the `test.fs.files` collection, and chunks are stored in the `test.fs.chunks` collection, pass `test.fs` as the namespace.
+
+#### `docManagers.<index>.docManager`
+
+_Command-line equivalent: `-d`, `--doc-manager`_
+_Default: doc_manager_simulator_
+
+Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc_manager`, `solr_doc_manager`, `elastic_doc_manager`, and `doc_manager_simulator`. To write your own DocManager, see [Writing Your Own DocManager](https://github.com/10gen-labs/mongo-connector/wiki/Writing-Your-Own-DocManager).
+
+#### `docManagers.<index>.targetURL`
+
+_Command-line equivalent: `-t`, `--target-url`_
+_Default: <no default>_
+
+URL to pass to the DocManager. For example, this should point to the base REST endpoint for a Solr core, or should be a MongoDB connection string, or the base REST endpoint for Elasticsearch.
+
+#### `docManagers.<index>.uniqueKey`
+
+_Command-line equivalent: `-u`, `--unique-key`_
+_Default: _id_
+
+What to call the `_id` field in a MongoDB document. This is useful for certain systems that call their primary key something else (e.g., Solr uses `id` instead).
+
+#### `docManagers.<index>.autoCommitInterval`
+
+_Command-line equivalent: `--auto-commit-interval`_
+_Default: no auto commit_
+
+Interval in seconds between when the DocManager forces the end system to flush changes. This doesn't apply to every system.
+
+#### `timezoneAware`
+
+_Command-line equivalent: `--tz-aware`_
+_Default: false_
+
+Whether Dates read from MongoDB should be timezone-aware.
