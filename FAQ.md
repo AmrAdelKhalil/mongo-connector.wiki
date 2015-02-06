@@ -1,7 +1,7 @@
 This document encompasses many of the frequently asked questions (FAQs) about Mongo Connector.
 
 - [My oplog progress file always seems really out of date. What's going on?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
-- [Why are some fields in my MongoDB documents are not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-are-not-appearing-in-solr)
+- [Why are some fields in my MongoDB documents not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-not-appearing-in-solr)
 - [What is the `mongodb_meta` index in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-is-the-mongodb_meta-index-in-elasticsearch)
 - [Why are my documents empty in Elasticsearch? Why are updates not happening in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-my-documents-empty-in-elasticsearch-why-are-updates-not-happening-in-elasticsearch)
 - [How many threads does Mongo Connector start?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-many-threads-does-mongo-connector-start)
@@ -18,7 +18,7 @@ Instead, Mongo Connector provides the `--batch-size` option with which you can s
 
     mongo-connector -m <source host/port> -t <destination host/port> --batch-size=100
 
-### Why are some fields in my MongoDB documents are not appearing in Solr?
+### Why are some fields in my MongoDB documents not appearing in Solr?
 
 Documents that are missing or have additional fields to the Solr collection schema cannot be inserted, and Solr will log an exception. Thus, Mongo Connector tries to read your Solr collection's schema prior to replicating any operations to Solr in order to avoid sending invalid requests. Documents replicated to Solr from MongoDB may need to be altered to remove fields that aren't in the schema, and the result may look as if your documents are missing certain fields.
 
