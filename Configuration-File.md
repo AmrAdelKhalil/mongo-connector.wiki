@@ -112,7 +112,7 @@ _Command-line equivalent: `--logfile-interval`_
 
 _Default: 1_
 
-How frequently the log file should be rotated. Specifically, how many units of `logging.rotationWhen` should occur before rotation.
+How frequently the log file should be rotated. Specifically, how many units of `logging.rotationWhen` should occur before rotation. This option cannot be used if `logging.rotationWhen` is any of W0 - W6.
 
 For more details, see the Python documentation for [`TimedRotatingFileHandler`](https://docs.python.org/2/library/logging.handlers.html\?highlight=watchedfilehandler\#timedrotatingfilehandler)
 
