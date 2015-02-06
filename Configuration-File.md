@@ -194,7 +194,7 @@ A path to the private key for `ssl.sslCertfile`. This option isn't necessary if 
 
 #### `ssl.sslCertificatePolicy`
 
-_Command-line equivalent: `--ssl-certificate-policy`
+_Command-line equivalent: `--ssl-certificate-policy`_
 
 _Default: ignored_
 
