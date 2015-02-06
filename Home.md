@@ -11,7 +11,7 @@ Welcome to the Mongo Connector wiki! Read any of the sections below to find deta
 
 ## Common Applications
 - [Usage with Solr](Usage with Solr)
-- [Usage with ElasticSearch](Usage with ElasticSearch)
+- [Usage with Elasticsearch](Usage with ElasticSearch)
 - [Usage with MongoDB](Usage with MongoDB)
 
 ## System Internals
