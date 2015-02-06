@@ -28,7 +28,7 @@ _Command-line equivalent: `--no-dump`_
 
 _Default: `false`_
 
-Do not dump collections prior to tailing the oplog.
+Do not dump collections from MongoDB to the remote system prior to tailing the MongoDB oplog.
 
 #### `batchSize`
 
@@ -271,3 +271,11 @@ _Command-line equivalent: `--auto-commit-interval`_
 _Default: no auto commit_
 
 Interval in seconds between when the DocManager forces the end system to flush changes. This doesn't apply to every system.
+
+#### `docManagers.<index>.args`
+
+_Command-line equivalent: (none)_
+
+_Default: (no default)_
+
+Any arbitrary keyword arguments to pass to the constructor of the DocManager. What arguments can be passed should be documented by the author of the DocManager.
