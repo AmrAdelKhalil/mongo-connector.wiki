@@ -6,7 +6,7 @@ Mongo Connector can replicate from one MongoDB replica set or sharded cluster to
 
 old usage (before 2.0 release):
 
-    mongo-connector -m localhost:27017 -t localhost:37017 -d mongo_doc_manager.py
+    mongo-connector -m localhost:27017 -t localhost:37017 -d <your-doc-manager-folder>/mongo_doc_manager.py
 
 This assumes you are running a replica set or sharded cluster on ports 27017 and 37017 of the local machine.
 
