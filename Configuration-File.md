@@ -164,7 +164,7 @@ _Command-line equivalent: `-p`, `--password`_
 
 _Default: (no default)_
 
-The password for `authentication.adminUsername`. This option is exlusive with `authentication.passwordFile`.
+The password for `authentication.adminUsername`. This option cannot be used with `authentication.passwordFile`.
 
 #### `authentication.passwordFile`
 
@@ -172,7 +172,7 @@ _Command-line equivalent: `-f`, `--password-file`_
 
 _Default: (no default)_
 
-A path to a file that contains the password for `authentication.adminUsername`. This option is exlusive with `authentication.password`.
+A path to a file that contains the password for `authentication.adminUsername`. This option cannot be used with `authentication.password`.
 
 ### Configure SSL
 
