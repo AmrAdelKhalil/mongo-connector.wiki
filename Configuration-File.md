@@ -4,7 +4,7 @@ Mongo Connector uses JSON as the format for it's configuration file. We'll use M
 
     {"authentication": {"password": XXX}}
 
-### Configuration Options
+### Global Configuation Options
 
 #### `mainAddress`
 
@@ -47,6 +47,22 @@ _Command-line equivalent: `--continue-on-error`_
 _Default: false_
 
 Whether to continue tailing the oplog after an error occurred _while dumping a collection_. This doesn't effect the connector's behavior while already tailing the oplog.
+
+#### `fields`
+
+_Command-line equivalent: `-i`, `--fields`_
+_Default: all fields_
+
+Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included.
+
+#### `timezoneAware`
+
+_Command-line equivalent: `--tz-aware`_
+_Default: false_
+
+Whether Dates read from MongoDB should be timezone-aware.
+
+### Configure Logging
 
 #### `logging.type`
 
@@ -117,6 +133,8 @@ The syslog facility to use.
 
 This option only applies if `logging.type` is "syslog".
 
+### Configure Authentication
+
 #### `authentication.adminUsername`
 
 _Command-line equivalent: `-a`, `--admin-username`_
@@ -137,6 +155,8 @@ _Command-line equivalent: `-f`, `--password-file`_
 _Default: <no default>_
 
 A path to a file that contains the password for `authentication.adminUsername`. This option is exlusive with `authentication.password`.
+
+### Configure SSL
 
 #### `ssl.sslCertfile`
 
@@ -162,12 +182,7 @@ Policy for validating SSL certificates provided from the other end of the connec
 - **optional** - Validate the remote certificate only if one is provided.
 - **ignored** - Remote SSL certificates are ignored completely.
 
-#### `fields`
-
-_Command-line equivalent: `-i`, `--fields`_
-_Default: all fields_
-
-Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included.
+### Configure Namespaces
 
 #### `namespaces.include`
 
@@ -191,6 +206,13 @@ _Command-line equivalent: `--gridfs-set`_
 _Default: empty_
 
 Comma-separated list of GridFS root collections. For example, if GridFS metadata is stored in the `test.fs.files` collection, and chunks are stored in the `test.fs.chunks` collection, pass `test.fs` as the namespace.
+
+### Configure DocManagers
+
+Mongo Connector may use more than one DocManager at a time to support replicating to more than one location simultaneously. An array of DocManagers should be provided, even if that array only contains one DocManager configuration. Here we use `<index>` in the configuration key name to mean "at any index within the array". For example, `docManagers.0.docManager` means:
+
+    {"docManagers": [{"docManager": XXX}]}
+
 
 #### `docManagers.<index>.docManager`
 
@@ -219,10 +241,3 @@ _Command-line equivalent: `--auto-commit-interval`_
 _Default: no auto commit_
 
 Interval in seconds between when the DocManager forces the end system to flush changes. This doesn't apply to every system.
-
-#### `timezoneAware`
-
-_Command-line equivalent: `--tz-aware`_
-_Default: false_
-
-Whether Dates read from MongoDB should be timezone-aware.
