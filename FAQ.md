@@ -1,5 +1,15 @@
 This document encompasses many of the frequently asked questions (FAQs) about Mongo Connector.
 
+- [My oplog progress file always seems really out of date. What's going on?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
+- [Why are some fields in my MongoDB documents are not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-are-not-appearing-in-solr)
+- [What is the `mongodb_meta` index in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-is-the-mongodb_meta-index-in-elasticsearch)
+- [Why are my documents empty in Elasticsearch? Why are updates not happening in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-my-documents-empty-in-elasticsearch-why-are-updates-not-happening-in-elasticsearch)
+- [How many threads does Mongo Connector start?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-many-threads-does-mongo-connector-start)
+- [How do I increase the speed of Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-increase-the-speed-of-mongo-connector)
+- [Does Mongo Connector support dynamic schemas for Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#does-mongo-connector-support-dynamic-schemas-for-solr)
+- [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
+- [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
+
 ### My oplog progress file always seems really out of date. What's going on?
 
 Mongo Connector updates the oplog progress file (called `config.txt`, by default) whenever its cursor into the MongoDB oplog is closed. Note that this may come long after Mongo Connector has read and processed all entries currently in the oplog. This is due to the connector's use of a [tailable cursor](http://docs.mongodb.org/manual/tutorial/create-tailable-cursor/), which can be re-used to retrieve documents that arrive in the oplog even after the cursor is created. Thus, you **cannot rely on the progress file being updated automatically after the oplog is exhausted**.
@@ -14,7 +24,7 @@ Documents that are missing or have additional fields to the Solr collection sche
 
 The solution to this is to update your [`schema.xml`](http://wiki.apache.org/solr/SchemaXml) file and [reload](https://wiki.apache.org/solr/CoreAdmin#RELOAD) the relevant Solr cores.
 
-### What is the mongodb_meta index in Elasticsearch?
+### What is the `mongodb_meta` index in Elasticsearch?
 
 Mongo Connector creates a `mongodb_meta` index in Elasticsearch in order to keep track of when documents were last modified. This is used to resolve conflicts in the event of a [replica set rollback event](http://docs.mongodb.org/manual/core/replica-set-rollbacks/), but is kept in a  separate index so that it can be removed easily if necessary.
 
