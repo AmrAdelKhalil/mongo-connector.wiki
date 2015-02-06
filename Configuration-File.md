@@ -9,6 +9,7 @@ Mongo Connector uses JSON as the format for it's configuration file. We'll use M
 #### `mainAddress`
 
 _Command-line equivalent: `-m`, `--main`_
+
 _Default: localhost:27017_
 
 The address of the replica set or sharded cluster from which to replicate. This may be any [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/).
@@ -16,6 +17,7 @@ The address of the replica set or sharded cluster from which to replicate. This 
 #### `oplogFile`
 
 _Command-line equivalent: `-o`, `--oplog-ts`_
+
 _Default: oplog.timestamp_
 
 The path to the oplog progress file. 
@@ -23,6 +25,7 @@ The path to the oplog progress file.
 #### `noDump`
 
 _Command-line equivalent: `--no-dump`_
+
 _Default: `false`_
 
 Do not dump collections prior to tailing the oplog.
@@ -30,6 +33,7 @@ Do not dump collections prior to tailing the oplog.
 #### `batchSize`
 
 _Command-line equivalent: `--batch-size`_
+
 _Default: -1_
 
 Number of records processed from the oplog before updating the timestamp file.
@@ -37,6 +41,7 @@ Number of records processed from the oplog before updating the timestamp file.
 #### `verbosity`
 
 _Command-line equivalent: `-v`, `--verbose`_
+
 _Default: 0_
 
 The verbosity of Mongo Connector. Note that the command-line option only turns on/off debug-level logging. Currently, this option may be set to 0 or 1, indicating whether to log debug-level output or not. In the future, more fine-grained logging may be implemented.
@@ -44,6 +49,7 @@ The verbosity of Mongo Connector. Note that the command-line option only turns o
 #### `continueOnError`
 
 _Command-line equivalent: `--continue-on-error`_
+
 _Default: false_
 
 Whether to continue tailing the oplog after an error occurred _while dumping a collection_. This doesn't effect the connector's behavior while already tailing the oplog.
@@ -51,6 +57,7 @@ Whether to continue tailing the oplog after an error occurred _while dumping a c
 #### `fields`
 
 _Command-line equivalent: `-i`, `--fields`_
+
 _Default: all fields_
 
 Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included.
@@ -58,6 +65,7 @@ Comma-separated list of fields to read from MongoDB documents. This option can b
 #### `timezoneAware`
 
 _Command-line equivalent: `--tz-aware`_
+
 _Default: false_
 
 Whether Dates read from MongoDB should be timezone-aware.
@@ -67,6 +75,7 @@ Whether Dates read from MongoDB should be timezone-aware.
 #### `logging.type`
 
 _Command-line equivalents: `--logfile`, `-s`, `--enable-syslog`_
+
 _Default: file_
 
 Where to direct Mongo Connector logs. This may be one of "file", "syslog", or "stream".
@@ -74,6 +83,7 @@ Where to direct Mongo Connector logs. This may be one of "file", "syslog", or "s
 #### `logging.filename`
 
 _Command-line equivalent: `--logfile`_
+
 _Default: mongo-connector.log_
 
 The path to Mongo Connector's log file. This option only applies if `logging.type` is "file".
@@ -81,6 +91,7 @@ The path to Mongo Connector's log file. This option only applies if `logging.typ
 #### `logging.rotationWhen`
 
 _Command-line equivalent: `--logfile-when`_
+
 _Default: midnight_
 
 The type of period defining when Mongo Connector should rotate its log file. This must be one of:
@@ -98,6 +109,7 @@ This option only applies if `logging.type` is "file".
 #### `logging.rotationInterval`
 
 _Command-line equivalent: `--logfile-interval`_
+
 _Default: 1_
 
 How frequently the log file should be rotated. Specifically, how many units of `logging.rotationWhen` should occur before rotation.
@@ -109,6 +121,7 @@ This option only applies if `logging.type` is "file".
 #### `logging.rotationBackups`
 
 _Command-line equivalent: `--logfile-backups`_
+
 _Default: 7_
 
 How many rotated log files to keep around.
@@ -118,6 +131,7 @@ This option only applies if `logging.type` is "file".
 #### `logging.host`
 
 _Command-line equivalent: `--syslog-host`_
+
 _Default: localhost:512_
 
 Address of the syslog. This can inlude a host and port like "localhost:512" or, on Unix/Linux, be a Unix domain socket such as "/dev/log".
@@ -127,6 +141,7 @@ This option only applies if `logging.type` is "syslog".
 #### `logging.facility`
 
 _Command-line equivalent: `--syslog-facility`_
+
 _Default: user_
 
 The syslog facility to use.
@@ -138,6 +153,7 @@ This option only applies if `logging.type` is "syslog".
 #### `authentication.adminUsername`
 
 _Command-line equivalent: `-a`, `--admin-username`_
+
 _Default: <no default>_
 
 The username that Mongo Connector should use to log into MongoDB.
@@ -145,6 +161,7 @@ The username that Mongo Connector should use to log into MongoDB.
 #### `authentication.password`
 
 _Command-line equivalent: `-p`, `--password`_
+
 _Default: <no default>_
 
 The password for `authentication.adminUsername`. This option is exlusive with `authentication.passwordFile`.
@@ -152,6 +169,7 @@ The password for `authentication.adminUsername`. This option is exlusive with `a
 #### `authentication.passwordFile`
 
 _Command-line equivalent: `-f`, `--password-file`_
+
 _Default: <no default>_
 
 A path to a file that contains the password for `authentication.adminUsername`. This option is exlusive with `authentication.password`.
@@ -161,6 +179,7 @@ A path to a file that contains the password for `authentication.adminUsername`. 
 #### `ssl.sslCertfile`
 
 _Command-line equivalent: `--ssl-certfile`_
+
 _Default: <no default>_
 
 A path to the SSL certificate that Mongo Connector should use to identify the local connection to MongoDB.
@@ -168,6 +187,7 @@ A path to the SSL certificate that Mongo Connector should use to identify the lo
 #### `ssl.sslKeyfile`
 
 _Command-line equivalent: `--ssl-keyfile`_
+
 _Default: <no default>_
 
 A path to the private key for `ssl.sslCertfile`. This option isn't necessary if `ssl.sslCertfile` already has the private key included.
@@ -175,6 +195,7 @@ A path to the private key for `ssl.sslCertfile`. This option isn't necessary if 
 #### `ssl.sslCertificatePolicy`
 
 _Command-line equivalent: `--ssl-certificate-policy`
+
 _Default: ignored_
 
 Policy for validating SSL certificates provided from the other end of the connection (i.e., to MongoDB). Must be one of:
@@ -187,6 +208,7 @@ Policy for validating SSL certificates provided from the other end of the connec
 #### `namespaces.include`
 
 _Command-line equivalent: `-n`, `--namespace-set`_
+
 _Default: all namespaces_
 
 Comma-separated list of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections.
@@ -194,6 +216,7 @@ Comma-separated list of collections to read from MongoDB. Collection names shoul
 #### `namespaces.mapping`
 
 _Command-line equivalent: `-g`, `--dest-namespace-set`_
+
 _Default: no mapping_
 
 Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur.
@@ -203,6 +226,7 @@ Note that when replicating to Elasticsearch, the MongoDB database name, which wi
 #### `namespaces.gridfs`
 
 _Command-line equivalent: `--gridfs-set`_
+
 _Default: empty_
 
 Comma-separated list of GridFS root collections. For example, if GridFS metadata is stored in the `test.fs.files` collection, and chunks are stored in the `test.fs.chunks` collection, pass `test.fs` as the namespace.
@@ -217,6 +241,7 @@ Mongo Connector may use more than one DocManager at a time to support replicatin
 #### `docManagers.<index>.docManager`
 
 _Command-line equivalent: `-d`, `--doc-manager`_
+
 _Default: doc_manager_simulator_
 
 Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc_manager`, `solr_doc_manager`, `elastic_doc_manager`, and `doc_manager_simulator`. To write your own DocManager, see [Writing Your Own DocManager](https://github.com/10gen-labs/mongo-connector/wiki/Writing-Your-Own-DocManager).
@@ -224,6 +249,8 @@ Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc
 #### `docManagers.<index>.targetURL`
 
 _Command-line equivalent: `-t`, `--target-url`_
+
+
 _Default: <no default>_
 
 URL to pass to the DocManager. For example, this should point to the base REST endpoint for a Solr core, or should be a MongoDB connection string, or the base REST endpoint for Elasticsearch.
@@ -231,6 +258,8 @@ URL to pass to the DocManager. For example, this should point to the base REST e
 #### `docManagers.<index>.uniqueKey`
 
 _Command-line equivalent: `-u`, `--unique-key`_
+
+
 _Default: _id_
 
 What to call the `_id` field in a MongoDB document. This is useful for certain systems that call their primary key something else (e.g., Solr uses `id` instead).
@@ -238,6 +267,7 @@ What to call the `_id` field in a MongoDB document. This is useful for certain s
 #### `docManagers.<index>.autoCommitInterval`
 
 _Command-line equivalent: `--auto-commit-interval`_
+
 _Default: no auto commit_
 
 Interval in seconds between when the DocManager forces the end system to flush changes. This doesn't apply to every system.
