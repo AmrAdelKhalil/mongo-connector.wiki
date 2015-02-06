@@ -51,6 +51,7 @@ Mongo Connector does not currently support this. However, restarting Mongo Conne
 ### How can I load several Solr cores with Mongo Connector?
 
 There are two options:
+
 1. Use multiple `solr_doc_manager`s. When you do this, _all_ MongoDB collections go to _all_ cores. This isn't a very common use case.
 2. Use multiple instances of `mongo-connector`, passing the base URL of the core to `docManagers.XXX.targetURL`. This allows you to refine what collections and what fields from each document get sent to each core.
 
