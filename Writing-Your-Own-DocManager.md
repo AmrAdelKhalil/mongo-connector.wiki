@@ -71,7 +71,7 @@ You don't need to make a pull request to this project in order for users to be a
         project/mongo_connector/doc_managers/__init__.py
         project/mongo_connector/doc_managers/your_custom_doc_manager.py
 
-2. Put the following in your `mongo_connector/__init__.py`:
+2. Put the following in your `mongo_connector/__init__.py` and `mongo_connector/doc_managers/__init__.py`:
 
         from pkgutil import extend_path
         __path__ = extend_path(__path__, __name__)
