@@ -63,7 +63,7 @@ It might be helpful to see an example implementation of a `DocManager`. For this
 
 ### Step 2: Distribute your DocManager
 
-You don't need to make a pull request to this project in order for users to be able to use your DocManager. You can distribute your DocManager on [PyPI](https://pypi.python.org/pypi) separately as its own package, and users can install it alongside Mongo Connector, referencing it on the command line like any of the built-in DocManagers. All you need to do is:
+You don't need to make a pull request to this project in order for users to be able to use your DocManager. You can distribute your DocManager on [PyPI](https://pypi.python.org/pypi) separately as its own package, and users can install it alongside Mongo Connector, referencing it on the command line like any of the built-in DocManagers. This scheme follows recommendations from [PEP-382](https://www.python.org/dev/peps/pep-0382/) and is influenced by the [`backports`](https://bitbucket.org/brandon/backports) package. All you need to do is:
 
 1. Create the project directory structure to mirror that of the built-in DocManagers like this:
 
@@ -79,3 +79,4 @@ You don't need to make a pull request to this project in order for users to be a
 3. If you want to distribute this on PyPI, you'll probably want to add a README.rst and a setup.py to install your `mongo_connector` package.
 
 That's it! Install your DocManager and test it with `mongo-connector -d your_custom_doc_manager`. No ".py" at the end; Mongo Connector will find the correct file just from the module name.
+
