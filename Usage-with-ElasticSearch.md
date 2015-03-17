@@ -12,9 +12,7 @@ This assumes there is a MongoDB replica set running on port 27017 and that Elast
 
 ### Elasticsearch Indexes, Mappings, and Types
 
-Mongo-connector gives each MongoDB collection its own index in Elasticsearch. For example, documents from the collection `kittens` in the database `animals` will put into the `animals.kittens` index in Elasticsearch.
-
-The `type` for every document is `string`. Thus, you can create [mappings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/mapping.html) for the `string` type for each index, named after the MongoDB database and collection names as described above. There may be an effort soon to determine or generate a `type` for each collection dynamically and to have collections within the same database share the same Elasticsearch index.
+Mongo Connector gives each MongoDB database its own index in Elasticsearch. Each MongoDB collection becomes its own mapping type. For example, documents from the collection `kittens` in the database `animals` will put into the `animals` index in Elasticsearch with a mapping type of `kittens`.
 
 ### Support for GridFS
 
@@ -29,7 +27,7 @@ Starting in version 2.0, Mongo Connector can replicate files stored in GridFS to
 
 3. Create a mapping corresponding to the MongoDB collection where your GridFS files are stored, and add a field called `content` with a type of `attachment`. For example, if your GridFS files are in the `fs` collection in MongoDB, you will want to create a `fs` mapping in Elasticsearch:
 
-        curl -XPUT http://localhost:9200/myindex/fs/_mapping -d'{
+        curl -XPUT http://localhost:9200/myindex/collection.fs/_mapping -d'{
             "fs": {
                 "properties": {
                     "content": {"type": "attachment"}
@@ -37,7 +35,7 @@ Starting in version 2.0, Mongo Connector can replicate files stored in GridFS to
 
 ### Managing Refresh Behavior
 
-A recent change to Mongo Connector disables the tool from automatically forcing a refresh on every write operation. This change was made to enable the Elasticsearch administrator to configure refresh behavior as increase overall performance. You can configure how often Elasticsearch indexes are refreshed either by changing the `refresh_interval` in the [index module settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index-modules.html) or [index settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/indices-update-settings.html).
+Mongo Connector does not force a refresh for every write operation. The Elasticsearch administrator may configure refresh behavior as increase overall performance. You can configure how often Elasticsearch indexes are refreshed either by changing the `refresh_interval` in the [index module settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index-modules.html) or [index settings](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/indices-update-settings.html).
 
 Mongo Connector also provides the `--auto-commit-interval` option to override any configuration in Elasticsearch, though configuring refresh behavior in Elasticsearch should be preferred to this option. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
