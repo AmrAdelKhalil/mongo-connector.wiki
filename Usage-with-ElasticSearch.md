@@ -14,6 +14,10 @@ This assumes there is a MongoDB replica set running on port 27017 and that Elast
 
 Mongo Connector gives each MongoDB database its own index in Elasticsearch. Each MongoDB collection becomes its own mapping type. For example, documents from the collection `kittens` in the database `animals` will put into the `animals` index in Elasticsearch with a mapping type of `kittens`.
 
+#### Using Elasticsearch for Geo Queries
+
+[Elasticsearch](http://www.elastic.co/guide/en/elasticsearch/guide/current/geoloc.html), [like MongoDB](http://docs.mongodb.org/manual/applications/geospatial-indexes/), supports geographical field types and queries. In order to make geo queries to Elasticsearch, *you must set up a mapping on Elasticsearch manually*. The dynamic mappings that Mongo Connector creates on first insert are not enough for Elasticsearch to detect geo field types. Please refer to the Elasticsearch documentation on setting up geospatial mapping types for [points](http://www.elastic.co/guide/en/elasticsearch/guide/current/geopoints.html) and [shapes](http://www.elastic.co/guide/en/elasticsearch/guide/current/mapping-geo-shapes.html).
+
 ### Support for GridFS
 
 _New in Mongo Connector 2.0_
