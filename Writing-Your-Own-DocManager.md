@@ -39,23 +39,27 @@ There are a number of methods that need to be defined within this class. They ar
 
     This is used to insert documents in-bulk to the target system during a collection dump. This method is optional, and mongo-connector will fall back to calling `upsert` on each document serially if not provided. However, inserting documents in-bulk is a lot more efficient. `namespace` and `timestamp` are the same as above.
 
-5. `remove(self, document_id, namespace, timestamp)`
+5. `update(self, document_id, update_spec, namespace, timestamp)`
+
+    This should update the document with id `document_id` with the changes provided in `update_spec`. `update_spec` is a mapping of field names to new values or [`$set`](http://docs.mongodb.org/manual/reference/operator/update/set/#up._S_set) or [`$unset`](http://docs.mongodb.org/manual/reference/operator/update/unset/#up._S_unset) update operators. `namespace` and `timestamp` are the same as above.
+
+6. `remove(self, document_id, namespace, timestamp)`
 
     This should remove the document with the id `document_id` from the external system. `namespace` and `timestamp` are the same as above.
 
-6. `search(self, start_ts, end_ts)`
+7. `search(self, start_ts, end_ts)`
 
     This should provide an iterator over all documents that were last modified between `start_ts` and `end_ts`. Your DocManager implementation needs to take care of how to store this information. This method is called when a [MongoDB rollback](http://docs.mongodb.org/manual/core/replica-set-rollbacks/) occurs.
 
-7. `commit(self)`
+8. `commit(self)`
 
     This method should commit any outstanding changes to the target system.
 
-8. `get_last_doc(self)`
+9. `get_last_doc(self)`
 
     This should return the document most recently modified in the target system.
 
-9. `handle_command(self, doc, namespace, timestamp)`
+10. `handle_command(self, doc, namespace, timestamp)`
 
     This optional method processes an arbitrary database command in the oplog. `doc` is the command document itself. `namespace` is the **original** namespace the command was performed on, without any namespace mappings applied. This is contrary to how the other methods work! This is so that your DocManager has maximum flexibility in how to deal with the command.
     
