@@ -14,3 +14,14 @@ To get the latest development version:
     git clone https://github.com/10gen-labs/mongo-connector.git
     cd mongo-connector
     python setup.py install
+
+### Installing as a Linux Service
+
+You can make `mongo-connector` run as a Linux daemon that is started when your system boots. Simply follow these steps:
+
+1. Edit [config.json](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options) to your liking.
+2. Run `python setup.py install_service`.
+
+This creates a "mongo-connector" entry in /etc/init.d and copies the "config.json" file to /etc/mongo-connector.json. This has been tested so far on Fedora, Debian, and CentOS but should work on similar systems.
+
+To remove `mongo-connector` as a Linux daemon, do `python setup.py uninstall_service`. This removes /etc/init.d/mongo-connector and /etc/mongo-connector.json.
