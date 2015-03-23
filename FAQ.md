@@ -9,6 +9,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [Does Mongo Connector support dynamic schemas for Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#does-mongo-connector-support-dynamic-schemas-for-solr)
 - [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
+- [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
 
 ### My oplog progress file always seems really out of date. What's going on?
 
@@ -60,3 +61,21 @@ There are two options:
 Make sure you have a recent version of `setuptools` installed. Any version _after_ 0.6.26 should do the trick:
 
     pip install --upgrade setuptools
+
+### Can I run more than one instance of `mongo-connector` at the same time?
+
+The sort answer is **yes**. However, care must be taken so that multiple
+connectors operate on mutually exclusive sets of namespaces. This is fine:
+
+    mongo-connector -n a.b -g A.B
+    mongo-connector -n c.d -g C.D
+
+However, the following should be avoided:
+
+    mongo-connector -n a.b -g A.B
+    mongo-connector -n c.d -g A.B
+
+as well as:
+
+    mongo-connector -n a.b -g A.B
+    mongo-connector -n a.b -g C.D
