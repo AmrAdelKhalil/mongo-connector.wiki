@@ -47,7 +47,7 @@ MongoDB generally uses a field called `_id` to store unique keys in documents. S
 
 Mongo Connector does not force a commit on every write operation; rather, a Solr administrator should configure commit behavior in [`solrconfig.xml`](http://wiki.apache.org/solr/SolrConfigXml#Update_Handler_Section). This generally increases overall performance, since not every operation has to be flushed to disk immediately. 
 
-Mongo Connector also provides the `--auto-commit-interval` option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
+Mongo Connector also provides the [`--auto-commit-interval`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexautocommitinterval) option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
     # commit every write immediately
     mongo-connector --auto-commit-interval=0 -d solr_doc_manager -t http://localhost:8983/solr
