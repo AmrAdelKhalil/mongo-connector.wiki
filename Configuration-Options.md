@@ -44,7 +44,14 @@ _Command-line equivalent: `-v`, `--verbose`_
 
 _Default: 0_
 
-The verbosity of Mongo Connector. Note that the command-line option only turns on/off debug-level logging. Currently, this option may be set to 0 or 1, indicating whether to log debug-level output or not. In the future, more fine-grained logging may be implemented.
+The verbosity of Mongo Connector. Note that the command-line option only turns on/off debug-level logging. In the config file, `verbosity` may be set according to the following table:
+
+Verbosity | Log Level
+----------|----------
+0 | ERROR
+1 | WARNING
+2 | INFO
+3 | DEBUG
 
 #### `continueOnError`
 
