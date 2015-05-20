@@ -19,6 +19,34 @@ This assumes there is a MongoDB [replica set](http://docs.mongodb.org/manual/tut
 
 ### Mongo Connector and schema.xml
 
+#### N.B.: Key Names and Document Flattening
+
+Mongo Connector automatically "flattens" MongoDB documents. Fields within sub-documents can be referenced by their "dot-separated path" within the document. Likewise, array fields are unrolled, so that individual elements are accessible by the field's original name, plus a ".", plus the index within the array that the element occupied. An example:
+
+    {
+        "subdoc": {
+            "a": 1,
+            "b": 2,
+            "c": 3,
+            "array": [
+                {"name": "elmo"},
+                {"name": "oscar"}
+            ]
+        }
+    }
+
+will become the following in Solr:
+
+    {
+        "subdoc.a": 1,
+        "subdoc.b": 2,
+        "subdoc.c": 3,
+        "subdoc.array.0.name": "elmo",
+        "subdoc.array.1.name": "oscar"
+    }
+
+#### Schema.xml
+
 Additionally, Mongo Connector comes with [an example `schema.xml`](https://github.com/10gen-labs/mongo-connector/blob/master/mongo_connector/doc_managers/schema.xml) file that can help get you started integrating MongoDB with Solr search. [Solr reads schema.xml](http://wiki.apache.org/solr/SchemaXml) in order to find field types, fields that documents may have, the primary key, and more. Mongo Connector will try to obtain the schema for Solr using the [LukeRequestHandler](http://wiki.apache.org/solr/LukeRequestHandler) at a special URI [`admin/luke/?show=schema&wt=json`](http://localhost:8983/solr/admin/luke/?show=schema&wt=json) that is appended to the base Solr URL. So, in the example above, Mongo Connector will try to obtain the schema for Solr by sending a GET request to `http://localhost:8983/solr/admin/luke/?show=schema&wt=json`.
 
 Mongo Connector will drop fields from MongoDB documents that aren't declared in your Solr core's schema in order to avoid Solr throwing exceptions and failing to insert those documents. If you don't define the fields you want in `schema.xml` and reload the Solr core, Mongo Connector will merrily continue stripping your MongoDB documents of the offending fields. You can check what Solr thinks the schema to your core is by visiting the aforementioned endpoint in your browser.
@@ -45,7 +73,7 @@ MongoDB generally uses a field called `_id` to store unique keys in documents. S
 
 ### Managing Commit Behavior
 
-Mongo Connector does not force a commit on every write operation; rather, a Solr administrator should configure commit behavior in [`solrconfig.xml`](http://wiki.apache.org/solr/SolrConfigXml#Update_Handler_Section). This generally increases overall performance, since not every operation has to be flushed to disk immediately. 
+Mongo Connector does not force a commit on every write operation; rather, a Solr administrator should configure commit behavior in [`solrconfig.xml`](http://wiki.apache.org/solr/SolrConfigXml#Update_Handler_Section). This generally increases overall performance, since not every operation has to be flushed to disk immediately.
 
 Mongo Connector also provides the [`--auto-commit-interval`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexautocommitinterval) option to override any option set in `solrconfig.xml`, though the former should be preferred if possible. This option takes as an argument a number which is to be the maximum number of seconds allowed before a write must be committed. An argument of `0` means that every write operation is committed immediately:
 
