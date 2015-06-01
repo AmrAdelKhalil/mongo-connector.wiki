@@ -1,5 +1,6 @@
 This document encompasses many of the frequently asked questions (FAQs) about Mongo Connector.
 
+- [How do I re-sync all data from scratch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-resync-all-data-from-scratch)
 - [What versions of MongoDB are supported by Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-versions-of-mongodb-are-supported-by-mongo-connector)
 - [My oplog progress file always seems really out of date. What's going on?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
 - [Why are some fields in my MongoDB documents not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-not-appearing-in-solr)
@@ -11,6 +12,12 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
+
+### How do I re-sync all data from scratch?
+
+1. Stop `mongo-connector`.
+2. Delete the [oplog progress file](https://github.com/10gen-labs/mongo-connector/wiki/Oplog-Progress-File).
+3. Restart `mongo-connector`.
 
 ### What versions of MongoDB are supported by Mongo Connector?
 
