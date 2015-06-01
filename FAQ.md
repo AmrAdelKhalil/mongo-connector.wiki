@@ -1,6 +1,6 @@
 This document encompasses many of the frequently asked questions (FAQs) about Mongo Connector.
 
-- [How do I re-sync all data from scratch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-resync-all-data-from-scratch)
+- [How do I re-sync all data from scratch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-re-sync-all-data-from-scratch)
 - [What versions of MongoDB are supported by Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-versions-of-mongodb-are-supported-by-mongo-connector)
 - [My oplog progress file always seems really out of date. What's going on?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
 - [Why are some fields in my MongoDB documents not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-not-appearing-in-solr)
