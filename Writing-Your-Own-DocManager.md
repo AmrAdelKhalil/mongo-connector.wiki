@@ -33,11 +33,11 @@ There are a number of methods that need to be defined within this class. They ar
 
 3. `upsert(self, doc, namespace, timestamp)`
 
-    This should upsert (i.e., insert or write over) the document provided in the `doc` parameter. `doc` is the full document to be upserted. `namespace` and `timestamp` are the namespace (i.e., database + '.' + collection) and [Timestamp](http://api.mongodb.org/python/current/api/bson/timestamp.html?highlight=timestamp#bson.timestamp.Timestamp) of the oplog record that caused this event.
+    This should upsert (i.e., insert or write over) the document provided in the `doc` parameter. `doc` is the full document to be upserted. `namespace` and `timestamp` are the namespace (i.e., database + '.' + collection) and [Timestamp](http://api.mongodb.org/python/current/api/bson/timestamp.html?highlight=timestamp#bson.timestamp.Timestamp) of the oplog record that caused this event. This method should be idempotent when called with the same arguments.
 
 4. `bulk_upsert(self, docs, namespace, timestamp)`
 
-    This is used to insert documents in-bulk to the target system during a collection dump. This method is optional, and mongo-connector will fall back to calling `upsert` on each document serially if not provided. However, inserting documents in-bulk is a lot more efficient. `namespace` and `timestamp` are the same as above.
+    This is used to insert documents in-bulk to the target system during a collection dump. This method is optional, and mongo-connector will fall back to calling `upsert` on each document serially if not provided. However, inserting documents in-bulk is a lot more efficient. `namespace` and `timestamp` are the same as above. This method should be idempotent when called with the same arguments.
 
 5. `update(self, document_id, update_spec, namespace, timestamp)`
 
