@@ -218,7 +218,9 @@ _Command-line equivalent: `-n`, `--namespace-set`_
 
 _Default: all namespaces_
 
-Comma-separated list of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections.
+List of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections. 
+
+Usage Examples: `-n test.test,alpha.foo` on the command line or `["test.test", "alpha.foo"]` in a config file.
 
 #### `namespaces.mapping`
 
