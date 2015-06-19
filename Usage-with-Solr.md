@@ -19,6 +19,10 @@ This assumes there is a MongoDB [replica set](http://docs.mongodb.org/manual/tut
 
 ### Mongo Connector and schema.xml
 
+#### Configuring Solr
+
+Please refer to the Apache documentation for configuring [Solr](https://wiki.apache.org/solr/ConfiguringSolr) and [SolrCloud](https://cwiki.apache.org/confluence/display/solr/SolrCloud).
+
 #### N.B.: Key Names and Document Flattening
 
 Mongo Connector automatically "flattens" MongoDB documents. Fields within sub-documents can be referenced by their "dot-separated path" within the document. Likewise, array fields are unrolled, so that individual elements are accessible by the field's original name, plus a ".", plus the index within the array that the element occupied. An example:
