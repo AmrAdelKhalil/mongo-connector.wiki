@@ -3,7 +3,6 @@ Mongo Connector supports all authentication mechanisms provided by MongoDB. By d
 There are two ways to provide the password for the Mongo Connector's user: on the command line/configuration file, or in a separate password file.
 
 #### Providing a Password
-
 Providing the password on the command-line is __not recommended__, since it will be visible when listing processes (e.g., with `ps` on linux). However, it can be useful for testing. Basic usage is as follows:
 
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager \
@@ -46,3 +45,41 @@ Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/c
 - Connect over SSL to MongoDB. Require and validate the server's certificate:
 
         mongo-connector --ssl-certfile client.pem --ssl-certificate-policy required ...
+
+### Required Permissions
+
+Mongo Connector authenticates only as one user. What [privileges](http://docs.mongodb.org/manual/reference/privilege-actions/) the user needs depend on the type of MongoDB cluster from which you're reading. The following table explains what privileges are needed in what scenario, and what the default [built-in role](http://docs.mongodb.org/manual/reference/built-in-roles/) for MongoDB is granting this permission:
+
++--------------------------------+--------------------+------------------------------------+
+|Privilege Needed                |Reason              |Built-in Role                       |
+|                                |                    |                                    |
++--------------------------------+--------------------+------------------------------------+
+|[`listShards`][listShards]      |Required if         |[`clusterManager`][clusterManager]  |
+|                                |connecting from a   |                                    |
+|                                |sharded cluster.    |                                    |
++--------------------------------+--------------------+------------------------------------+
+|[`listDatabases`][listDatabases]|Required to         |[`readAnyDatabase`][readAnyDatabase]|
+|                                |determine what      |                                    |
+|                                |databases to read   |                                    |
+|                                |from if no          |                                    |
+|                                |`--namespace-set` is|                                    |
+|                                |given.              |                                    |
++--------------------------------+--------------------+------------------------------------+
+|read the                        |Required for tailing|[`clusterManager`][clusterManager]  |
+|`local.oplog.rs`                |the oplog.          |                                    |
+|collection                      |                    |                                    |
++--------------------------------+--------------------+------------------------------------+
+|[`find`][find]                  |Required to read the|[`read`][read] or                   |
+|                                |specified           |[`readAnyDatabase`][readAnyDatabase]|
+|                                |collections given in|                                    |
+|                                |`--namespace-set`.  |                                    |
++--------------------------------+--------------------+------------------------------------+
+
+[listShards]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listShards
+[listDatabases]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listDatabases
+[find]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.find
+[clusterManager]: http://docs.mongodb.org/manual/reference/built-in-roles/#clusterManager
+[readAnyDatabase]: http://docs.mongodb.org/manual/reference/built-in-roles/#readAnyDatabase
+[read]: http://docs.mongodb.org/manual/reference/built-in-roles/#read
+
+Note that in order to read the oplog, *the user needs to be defined in the `admin` database*.
