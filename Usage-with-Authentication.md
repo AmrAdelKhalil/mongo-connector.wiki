@@ -50,30 +50,28 @@ Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/c
 
 Mongo Connector authenticates only as one user. What [privileges](http://docs.mongodb.org/manual/reference/privilege-actions/) the user needs depend on the type of MongoDB cluster from which you're reading. The following table explains what privileges are needed in what scenario, and what the default [built-in role](http://docs.mongodb.org/manual/reference/built-in-roles/) for MongoDB is granting this permission:
 
-+--------------------------------+--------------------+------------------------------------+
 |Privilege Needed                |Reason              |Built-in Role                       |
-|                                |                    |                                    |
-+--------------------------------+--------------------+------------------------------------+
+|--------------------------------|--------------------|------------------------------------|
 |[`listShards`][listShards]      |Required if         |[`clusterManager`][clusterManager]  |
 |                                |connecting from a   |                                    |
 |                                |sharded cluster.    |                                    |
-+--------------------------------+--------------------+------------------------------------+
+|--------------------------------|--------------------|------------------------------------|
 |[`listDatabases`][listDatabases]|Required to         |[`readAnyDatabase`][readAnyDatabase]|
 |                                |determine what      |                                    |
 |                                |databases to read   |                                    |
 |                                |from if no          |                                    |
 |                                |`--namespace-set` is|                                    |
 |                                |given.              |                                    |
-+--------------------------------+--------------------+------------------------------------+
+|--------------------------------|--------------------|------------------------------------|
 |read the                        |Required for tailing|[`clusterManager`][clusterManager]  |
 |`local.oplog.rs`                |the oplog.          |                                    |
 |collection                      |                    |                                    |
-+--------------------------------+--------------------+------------------------------------+
+|--------------------------------|--------------------|------------------------------------|
 |[`find`][find]                  |Required to read the|[`read`][read] or                   |
 |                                |specified           |[`readAnyDatabase`][readAnyDatabase]|
 |                                |collections given in|                                    |
 |                                |`--namespace-set`.  |                                    |
-+--------------------------------+--------------------+------------------------------------+
+|--------------------------------|--------------------|------------------------------------|
 
 [listShards]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listShards
 [listDatabases]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listDatabases
