@@ -27,3 +27,14 @@ For backup purposes, these tools work fine and are probably a lot faster than Mo
 - Migrating databases or collections to have different names without downtime
 
 **The take-away**: Consider your options first before committing to a solution for just moving data around.
+
+### Using `mongodump` and `mongo-connector` together.
+
+It's possible to speed up the initial import process by using `mongodump`/`mongorestore` (see above) to first seed the documents already in the source system, then continue tailing the oplog with `mongo-connector`. Here's how to do this:
+
+1. Generate a mongo-connector timestamp file:
+    - Run `mongo-connector --no-dump`.
+    - Stop `mongo-connector` right after it starts up. Now you have an `oplog.timestamp` file pointing to the latest entry on the oplog.
+2. Run mongodump *on the primary*. The dump already reflects all the changes that mongo-connector saw in the oplog.
+3. Run mongorestore with the dump from (2) on the target MongoDB.
+4. Restart mongo-connector. Pass in the file generated in (1) to the `--oplog-ts` option.
