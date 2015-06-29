@@ -1,21 +1,31 @@
 ### Setup
 
+#### Create Solr cores
+
+Please consult the [Solr documentation](https://wiki.apache.org/solr/CoreAdmin) on how to create an manage Solr cores.
+
+#### Set up your Schema
+
 Mongo Connector stores metadata in each document to help handle [rollbacks](http://docs.mongodb.org/manual/core/replica-set-rollbacks/). To support these data, you'll need to add the following to your [schema.xml](http://wiki.apache.org/solr/SchemaXml):
 
     <field name="_ts" type="long" indexed="true" stored="true" />
     <field name="ns" type="string" indexed="true" stored="true"/>
 
-See also the section on "[schema.xml](https://github.com/10gen-labs/mongo-connector/wiki/Usage-with-Solr#schemaxml)" below.
+See also the section on "[schema.xml](https://github.com/10gen-labs/mongo-connector/wiki/Usage-with-Solr#schemaxml)" below. *Mongo Connector does not support schemaless Sorl at this time.*
 
 ### The Basics
 
-Mongo Connector can replicate to the Solr search engine using the Solr DocManager. The most basic usage is the following:
+Mongo Connector can replicate to the Solr search engine using the Solr DocManager. To start the connector, you must pass in the base URL for the Solr core to which you want to synchronize. The most basic usage is the following:
 
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
 
 old usage (before 2.0 release):
 
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d <your-doc-manager-folder>/solr_doc_manager.py
+
+If you wanted to send all MongoDB documents to the "MyCore" core, you would do it like this:
+
+    mongo-connector -m localhost:27017 -t http://localhost:8983/solr/MyCore -d solr_doc_manager
 
 This assumes there is a MongoDB [replica set](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) running on port 27017 and that Solr is running on port 8983 both on the local machine.
 
