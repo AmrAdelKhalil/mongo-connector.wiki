@@ -4,6 +4,12 @@
 
 Please consult the [Solr documentation](https://wiki.apache.org/solr/CoreAdmin) on how to create an manage Solr cores.
 
+#### Make sure the LukeRequestHandler is Enabled
+
+This line should be present in your [solrconfig.xml](https://wiki.apache.org/solr/SolrConfigXml) file:
+
+    <requestHandler name="/admin/luke" class="org.apache.solr.handler.admin.LukeRequestHandler" />
+
 #### Set up your Schema
 
 Mongo Connector stores metadata in each document to help handle [rollbacks](http://docs.mongodb.org/manual/core/replica-set-rollbacks/). To support these data, you'll need to add the following to your [schema.xml](http://wiki.apache.org/solr/SchemaXml):
