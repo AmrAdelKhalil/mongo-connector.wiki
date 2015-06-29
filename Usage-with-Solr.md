@@ -5,6 +5,8 @@ Mongo Connector stores metadata in each document to help handle [rollbacks](http
     <field name="_ts" type="long" indexed="true" stored="true" />
     <field name="ns" type="string" indexed="true" stored="true"/>
 
+See also the section on "[schema.xml](https://github.com/10gen-labs/mongo-connector/wiki/Usage-with-Solr#schemaxml)" below.
+
 ### The Basics
 
 Mongo Connector can replicate to the Solr search engine using the Solr DocManager. The most basic usage is the following:
