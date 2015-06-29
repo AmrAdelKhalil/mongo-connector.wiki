@@ -1,6 +1,6 @@
 ### Setup
 
-Mongo Connector stores metadata in each document to help handle [rollbacks](http://docs.mongodb.org/manual/core/replica-set-rollbacks/). To support these data, you'll need to add the following to your [schema.xml](wiki.apache.org/solr/SchemaXml):
+Mongo Connector stores metadata in each document to help handle [rollbacks](http://docs.mongodb.org/manual/core/replica-set-rollbacks/). To support these data, you'll need to add the following to your [schema.xml](http://wiki.apache.org/solr/SchemaXml):
 
     <field name="_ts" type="long" indexed="true" stored="true" />
     <field name="ns" type="string" indexed="true" stored="true"/>
