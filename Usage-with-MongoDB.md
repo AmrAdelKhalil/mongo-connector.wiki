@@ -10,6 +10,8 @@ old usage (before 2.0 release):
 
 This assumes you are running a replica set or sharded cluster on ports 27017 and 37017 of the local machine.
 
+Either of these URLs (in the arguments to `-m` and `-t`) can point to a sharded cluster or a replica set. The usage for a sharded cluster is exactly the same as for a replica set; just provide a connection string pointing to a `mongos` instead of a replica set member.
+
 ### Comparison to Other Tools
 
 MongoDB comes with several other tools that can be helpful in certain situations where Mongo Connector may also apply. These tools include:
