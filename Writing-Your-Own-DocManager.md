@@ -83,12 +83,12 @@ You don't need to make a pull request to this project in order for users to be a
         from pkgutil import extend_path
         __path__ = extend_path(__path__, __name__)
 
-At this point, you should test your DocManager implementation. You don't need to
-add a setup.py file to do this. You can still test your own doc manager without
-it, which is very convenient for development mode. To be able to test your work,
-after installing `mongo-connector`, `cd` into the `docman_project` directory and
-run `export PYTHONPATH=.`. This will (intuitively) point the Python path to your
-current directory. Then you can run
+    At this point, you should test your DocManager implementation. You don't need to
+    add a setup.py file to do this. You can still test your own doc manager without
+    it, which is very convenient for development mode. To be able to test your work,
+    after installing `mongo-connector`, `cd` into the `docman_project` directory and
+    run `export PYTHONPATH=.`. This will (intuitively) point the Python path to your
+    current directory. Then you can run
 
         mongo-connector -t url_for_your_doc_manager:port -d your_custom_doc_manager
 
