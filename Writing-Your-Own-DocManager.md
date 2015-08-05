@@ -7,10 +7,10 @@ The first step to creating your own DocManager is to create a new Python module 
     # filename: my_doc_manager.py
 
     from mongo_connector.doc_managers.doc_manager_base import DocManagerBase
-    
+
     class DocManager(DocManagerBase):
         """DocManager that connects to MyIndexingSystem"""
-    
+
         # methods will go here
 
 There are a number of methods that need to be defined within this class. They are:
@@ -62,25 +62,48 @@ There are a number of methods that need to be defined within this class. They ar
 10. `handle_command(self, doc, namespace, timestamp)`
 
     This optional method processes an arbitrary database command in the oplog. `doc` is the command document itself. `namespace` is the **original** namespace the command was performed on, without any namespace mappings applied. This is contrary to how the other methods work! This is so that your DocManager has maximum flexibility in how to deal with the command.
-    
+
 It might be helpful to see an example implementation of a `DocManager`. For this, we recommend taking a look at [`doc_manager_simulator.py`](https://github.com/10gen-labs/mongo-connector/blob/master/mongo_connector/doc_managers/doc_manager_simulator.py), which is used in the test suite to mock replicating CRUD operations.
 
 ### Step 2: Distribute your DocManager
 
 You don't need to make a pull request to this project in order for users to be able to use your DocManager. You can distribute your DocManager on [PyPI](https://pypi.python.org/pypi) separately as its own package, and users can install it alongside Mongo Connector, referencing it on the command line like any of the built-in DocManagers. This scheme follows recommendations from [PEP-382](https://www.python.org/dev/peps/pep-0382/) and is influenced by the [`backports`](https://bitbucket.org/brandon/backports) package. All you need to do is:
 
-1. Create the project directory structure to mirror that of the built-in DocManagers like this:
+1. Create the project directory structure to mirror that of the built-in
+   DocManagers like this (assume that you've rooted your project in the
+   `docman_project` directory):
 
-        project/mongo_connector/__init__.py
-        project/mongo_connector/doc_managers/__init__.py
-        project/mongo_connector/doc_managers/your_custom_doc_manager.py
+        docman_project/mongo_connector/__init__.py
+        docman_project/mongo_connector/doc_managers/__init__.py
+        docman_project/mongo_connector/doc_managers/your_custom_doc_manager.py
 
-2. Put the following in your `mongo_connector/__init__.py` and `mongo_connector/doc_managers/__init__.py`:
+2. Put the following in your `mongo_connector/__init__.py` and
+   `mongo_connector/doc_managers/__init__.py`:
 
         from pkgutil import extend_path
         __path__ = extend_path(__path__, __name__)
 
-3. If you want to distribute this on PyPI, you'll probably want to add a README.rst and a setup.py to install your `mongo_connector` package.
+At this point, you should test your DocManager implementation. You don't need to
+add a setup.py file to do this. You can still test your own doc manager without
+it, which is very convenient for development mode. To be able to test your work,
+after installing `mongo-connector`, `cd` into the `docman_project` directory and
+run `export PYTHONPATH=.`. This will (intuitively) point the Python path to your
+current directory. Then you can run
 
-That's it! Install your DocManager and test it with `mongo-connector -d your_custom_doc_manager`. No ".py" at the end; Mongo Connector will find the correct file just from the module name.
+        mongo-connector -t url_for_your_doc_manager:port -d your_custom_doc_manager
 
+3. If you want to distribute this on PyPI, you'll probably want to add a
+   README.rst and a setup.py to install your `mongo_connector` package. The
+   final layout of the project, including setup.py and a README, should look
+   something like this:
+
+        /home/your_user/your_projects/docman_project  <-- put top-level resources here
+        /home/your_user/your_projects/docman_project/README.rst  <-- optional, but very nice
+        /home/your_user/your_projects/docman_project/setup.py  <-- required if you want to 'pip install' from PyPI.
+        /home/your_user/your_projects/docman_project/mongo_connector/__init__.py
+        /home/your_user/your_projects/docman_project/mongo_connector/doc_managers/__init__.py
+        /home/your_user/your_projects/docman_project/doc_managers/your_custom_doc_manager.py
+
+That's it! Install your DocManager and test it with `mongo-connector -d
+your_custom_doc_manager`. No ".py" at the end; Mongo Connector will find the
+correct file just from the module name.
