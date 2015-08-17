@@ -281,6 +281,14 @@ _Default: no auto commit_
 
 Interval in seconds between when the DocManager forces the end system to flush changes. This doesn't apply to every system.
 
+#### `docManagers.<index>.bulkSize`
+
+_Command-line equivalent: (none)_
+
+_Default: 1000_
+
+The number of documents that are sent in a single batch to the remote system.
+
 #### `docManagers.<index>.args`
 
 _Command-line equivalent: (none)_
