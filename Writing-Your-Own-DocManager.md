@@ -102,7 +102,7 @@ You don't need to make a pull request to this project in order for users to be a
         /home/your_user/your_projects/docman_project/setup.py  <-- required if you want to 'pip install' from PyPI.
         /home/your_user/your_projects/docman_project/mongo_connector/__init__.py
         /home/your_user/your_projects/docman_project/mongo_connector/doc_managers/__init__.py
-        /home/your_user/your_projects/docman_project/doc_managers/your_custom_doc_manager.py
+        /home/your_user/your_projects/docman_project/mongo_connector/doc_managers/your_custom_doc_manager.py
 
 That's it! Install your DocManager and test it with `mongo-connector -d
 your_custom_doc_manager`. No ".py" at the end; Mongo Connector will find the
