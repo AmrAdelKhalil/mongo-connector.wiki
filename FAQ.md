@@ -93,7 +93,7 @@ Make sure you have a recent version of `setuptools` installed. Any version _afte
 
 ### Can I run more than one instance of `mongo-connector` at the same time?
 
-The sort answer is **yes**. However, care must be taken so that multiple
+The short answer is **yes**. However, care must be taken so that multiple
 connectors operate on mutually exclusive sets of namespaces. This is fine:
 
     mongo-connector -n a.b -g A.B
