@@ -53,9 +53,26 @@ Mongo Connector starts one thread for each oplog (i.e., each replica set), and a
 
 ### How do I increase the speed of Mongo Connector?
 
-1. Increase the value for `--auto-commit-interval` (or, even better, don't specify it at all and let it be `None`). Setting this value higher means we don't need to refresh the remote system as often and can save time. Leaving this option out entirely leaves when to refresh indexes up to the remote indexing system itself. Most indexing systems have some way to configure this.
-2. If you need only to replicate certain collections, use the `--namespace-set` option to specify these. You can also run separate instances of Mongo Connector, each with a single namespace to replicate, so that you can replicate those namespaces in parallel. Note that this may mean that some collections may be further ahead/behind others, especially if the number of operations is unbalanced across these collections.
-3. You can increase the value for `--batch-size`, or leave it out, so that Mongo Connector records its timestamp less frequently.
+1. Increase the value for
+   [`--auto-commit-interval`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexautocommitinterval)
+   (or, even better, don't specify it at all and let it be `None`). Setting this
+   value higher means we don't need to refresh the remote system as often and
+   can save time. Leaving this option out entirely leaves when to refresh
+   indexes up to the remote indexing system itself. Most indexing systems have
+   some way to configure this.
+2. If you need only to replicate certain collections, use the
+   [`--namespace-set`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#namespacesinclude)
+   option to specify these. You can also run separate instances of Mongo
+   Connector, each with a single namespace to replicate, so that you can
+   replicate those namespaces in parallel. Note that this may mean that some
+   collections may be further ahead/behind others, especially if the number of
+   operations is unbalanced across these collections.
+3. You can increase the value for [`--batch-size`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#batchsize), or leave it out, so that Mongo
+   Connector records its timestamp less frequently.
+4. You can increase the value for the
+   [`bulkSize`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexbulksize)
+   for your DocManagers, so that more documents are sent in each request to the
+   remote end.
 
 ### Does Mongo Connector support dynamic schemas for Solr?
 
