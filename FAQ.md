@@ -12,7 +12,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
-- [How can I install Mongo Connector without internet access?](how-can-i-install-mongo-connector-without-internet-access)
+- [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
 
 ### How do I re-sync all data from scratch?
 
