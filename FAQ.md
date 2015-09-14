@@ -12,6 +12,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
+- [How can I install Mongo Connector without internet access?](how-can-i-install-mongo-connector-without-internet-access)
 
 ### How do I re-sync all data from scratch?
 
@@ -108,3 +109,30 @@ as well as:
 
     mongo-connector -n a.b -g A.B
     mongo-connector -n a.b -g C.D
+
+### How can I install Mongo Connector without internet access?
+
+On a server that *does* have internet access:
+
+    pip install --download /path/to/some/dir mongo-connector
+
+Then, on the offline server (which is connected to the first server):
+
+    pip install --no-index --find-links /path/to/some/dir mongo-connector
+
+**N.B.** Pip is available in standard Python build. However, if your offline
+server runs CentOS 6.x or any older Linux distro with Python 2.6.x, you might
+have an outdated version of `pip` that doesn't use the *wheel* package
+format. Some users have reported having difficulty installing packages offline
+without the wheel package format, so you should either
+[upgrade pip](https://pip.pypa.io/en/stable/installing/#upgrade-pip), or you may
+need to run the first command several times:
+
+> On the server with http access, use same outdated `pip 1.3.1` to grab
+> dependencies. Make sure to **run the commands several times** `pip install
+> --download /path/to/some/dir mongo-connector` (probably 2~3 times so it will
+> grab all the needed dependencies, each time you'll see additional .gz in the
+> folder). After that you can `tar zcvf mongo-connector.tar.gz
+> /path/to/grabbed/dependencies` and transfer it to the offline server for `pip
+> install --no-index --find-links /path/to/some/dir mongo-connector`. This is not
+> an issue with `pip 7.x.x` as it uses Wheel.
