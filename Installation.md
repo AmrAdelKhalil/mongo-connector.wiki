@@ -17,7 +17,7 @@ To get the latest development version:
 
 ### Installing as a Linux Service
 
-You can make `mongo-connector` run as a Linux daemon that is started when your system boots. Simply follow these steps:
+You can make `mongo-connector` run as a Linux daemon that is started when your system boots. Simply follow these steps after installing from Github:
 
 1. Edit [config.json](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options) to your liking.
 2. Run `python setup.py install_service`.
