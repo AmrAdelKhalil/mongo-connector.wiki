@@ -17,7 +17,7 @@ Mongo Connector stores metadata in each document to help handle [rollbacks](http
     <field name="_ts" type="long" indexed="true" stored="true" />
     <field name="ns" type="string" indexed="true" stored="true"/>
 
-See also the section on "[schema.xml](https://github.com/10gen-labs/mongo-connector/wiki/Usage-with-Solr#schemaxml)" below. *Mongo Connector does not support schemaless Sorl at this time.*
+See also the section on "[schema.xml](https://github.com/10gen-labs/mongo-connector/wiki/Usage-with-Solr#schemaxml)" below. *Mongo Connector does not support schemaless Solr at this time.*
 
 ### The Basics
 
