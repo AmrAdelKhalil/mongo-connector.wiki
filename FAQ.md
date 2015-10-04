@@ -13,7 +13,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
 - [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
-- [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed-Up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
+- [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
 
 ### How do I re-sync all data from scratch?
 
