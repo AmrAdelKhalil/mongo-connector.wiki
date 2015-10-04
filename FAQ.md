@@ -13,6 +13,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
 - [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
+- [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed-Up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
 
 ### How do I re-sync all data from scratch?
 
@@ -136,3 +137,9 @@ need to run the first command several times:
 > /path/to/grabbed/dependencies` and transfer it to the offline server for `pip
 > install --no-index --find-links /path/to/some/dir mongo-connector`. This is not
 > an issue with `pip 7.x.x` as it uses Wheel.
+
+### Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?
+
+Mongo-connector works by tailing the oplogs in mongodb. While using namespaces, mongo-connector specifically looks for oplog entries tagged with the given namespace. For example, if you have used mongorestore to restore a whole database with multiple collections in it, mongodb write only one entry with the database name to the oplog. So, trying to use mongo-connector specifically on one collection wouldn't sync anything because there are no entries for that collection. So, make sure some kind of operations are performed on the namespace you are trying yo use.
+
+
