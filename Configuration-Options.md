@@ -1,8 +1,18 @@
-This page details all the options that can be specified in Mongo Connector's configuration file.
+This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json). You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`).
 
 Mongo Connector uses JSON as the format for it's configuration file. We'll use MongoDB "dot-notation" for the configuration option names themselves. For example, we'll use the name `authentication.password` to mean:
 
     {"authentication": {"password": XXX}}
+
+### Comment Syntax
+
+Although JSON itself doesn't provide a syntax for comments, Mongo Connector allows its JSON configuration file to have comments, which are defined as any key in an object that is prefixed by 2 underscores (`_`). For example:
+
+```json
+{
+    "__comment": "this is a comment"
+}
+```
 
 ### Global Configuation Options
 
