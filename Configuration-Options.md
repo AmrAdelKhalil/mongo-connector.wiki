@@ -1,8 +1,29 @@
-This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json). You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`).
+You can use a custom configuration file to specify some options to mongo-connector.
+
+This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json).  Taking a look at the [tests](https://github.com/mongodb-labs/mongo-connector/blob/master/tests/test_config.py) also might be helpful to understand what and how you can configure it.
 
 Mongo Connector uses JSON as the format for it's configuration file. We'll use MongoDB "dot-notation" for the configuration option names themselves. For example, we'll use the name `authentication.password` to mean:
 
     {"authentication": {"password": XXX}}
+
+Please note that any option that starts with *__* will be ignored. For example, 
+
+```
+"namespaces": {
+  "__include": ["test.talks"]
+},
+```
+
+Will have the *__include* option ignored.
+
+You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`).To invoke _mongo-connector_ with a configuration file option, run:
+
+```
+mongo-connector -c config.json
+``` 
+
+(presuming your configuration file is called _config.json_ and it is on the same directory that you are invoking mongo-connector)
+
 
 ### Comment Syntax
 
