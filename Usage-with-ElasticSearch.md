@@ -45,3 +45,27 @@ Mongo Connector also provides the `--auto-commit-interval` option to override an
 
     # commit every write immediately (this was the old behavior)
     mongo-connector --auto-commit-interval=0 -d elastic_doc_manager -t localhost:9200
+
+### Customizing Behavior of the Elastic Client
+
+The Elastic DocManager wraps the [Python Elastic client](http://elasticsearch-py.readthedocs.org/en/master/) and allow you to pass arbitrary options to its constructor in the mongo-connector config file. The constructor options are passed in a JSON object under the key `args.clientOptions`. For example, if you wish to set the `timeout` option to 200:
+
+```
+  ...
+  "docManagers": [
+    {
+      "docManager": "elastic_doc_manager",
+      "targetURL": "localhost:9200",
+      "args": {
+        "clientOptions": {"timeout": 200}
+      }
+    }
+  ]
+  ...
+```
+
+This results in the Elastic client in `elastic_doc_manager.py` being created as:
+
+```python
+self.elastic = Elasticsearch(hosts=[url], timeout=200)
+```
