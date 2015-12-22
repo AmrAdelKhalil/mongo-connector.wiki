@@ -1,8 +1,8 @@
 You can use a custom configuration file to specify some options to mongo-connector.
 
-This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json).  Taking a look at the [tests](https://github.com/mongodb-labs/mongo-connector/blob/master/tests/test_config.py) also might be helpful to understand what and how you can configure it.
+This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json).  Taking a look at the [tests](https://github.com/mongodb-labs/mongo-connector/blob/master/tests/test_config.py) also might be helpful to understand configuration options.
 
-Mongo Connector uses JSON as the format for it's configuration file. We'll use MongoDB "dot-notation" for the configuration option names themselves. For example, we'll use the name `authentication.password` to mean:
+Mongo Connector uses JSON as the format for its configuration file. We'll use MongoDB "dot-notation" for the configuration option names themselves. For example, we'll use the name `authentication.password` to mean:
 
     {"authentication": {"password": XXX}}
 
@@ -16,7 +16,7 @@ Please note that any option that starts with *__* will be ignored. For example,
 
 Will have the *__include* option ignored.
 
-You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`).To invoke _mongo-connector_ with a configuration file option, run:
+You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`). To invoke _mongo-connector_ with a configuration file option, run:
 
 ```
 mongo-connector -c config.json
@@ -35,7 +35,7 @@ Although JSON itself doesn't provide a syntax for comments, Mongo Connector allo
 }
 ```
 
-### Global Configuation Options
+### Global Configuration Options
 
 #### `mainAddress`
 
@@ -90,7 +90,7 @@ _Command-line equivalent: `--continue-on-error`_
 
 _Default: false_
 
-Whether to continue tailing the oplog after an error occurred _while dumping a collection_. This doesn't effect the connector's behavior while already tailing the oplog.
+Whether to continue tailing the oplog after an error occurred _while dumping a collection_. This doesn't affect the connector's behavior while already tailing the oplog.
 
 #### `fields`
 
@@ -172,7 +172,7 @@ _Command-line equivalent: `--syslog-host`_
 
 _Default: localhost:512_
 
-Address of the syslog. This can inlude a host and port like "localhost:512" or, on Unix/Linux, be a Unix domain socket such as "/dev/log".
+Address of the syslog. This can include a host and port like "localhost:512" or, on Unix/Linux, be a Unix domain socket such as "/dev/log".
 
 This option only applies if `logging.type` is "syslog".
 
