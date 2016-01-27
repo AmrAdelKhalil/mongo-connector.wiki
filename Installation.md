@@ -11,7 +11,7 @@ This installs the version from PyPi:
 To get the latest development version:
 
     cd your/installation/directory
-    git clone https://github.com/10gen-labs/mongo-connector.git
+    git clone https://github.com/mongodb-labs/mongo-connector.git
     cd mongo-connector
     python setup.py install
 
