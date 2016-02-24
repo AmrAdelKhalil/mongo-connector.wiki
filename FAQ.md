@@ -23,7 +23,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 
 ### What versions of MongoDB are supported by Mongo Connector?
 
-`mongo-connector` is compatible with MongoDB 2.4.x through MongoDB 3.0.x. Mongo Connector may work with versions of MongoDB prior to 2.4.x, but this has not been tested.
+`mongo-connector` is compatible with MongoDB >= 2.4.x. Mongo Connector may work with versions of MongoDB prior to 2.4.x, but this has not been tested.
 
 ### My oplog progress file always seems really out of date. What's going on?
 
