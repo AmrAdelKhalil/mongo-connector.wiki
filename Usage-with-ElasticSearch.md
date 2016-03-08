@@ -6,7 +6,7 @@ _Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager_
 
 _Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager_
 
-_Once the Elastic doc manager of your choice is installed, the following applies for running them: _
+_Once the Elastic doc manager of your choice is installed, the following applies for running them:_
 
 Mongo Connector can replicate to Elasticsearch using the Elastic DocManager. The most basic usage is the following:
 
