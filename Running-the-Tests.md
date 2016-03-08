@@ -25,8 +25,8 @@ This page describes how to run the tests under supported versions of Python.
     - `DB_USER` is the username to use if running the tests with authentication enabled.
     - `DB_PASSWORD` is the password for the above.
     - `MONGO_PORT` is the starting port for running MongoDB. Future nodes will be started on sequentially increasing ports.
-    - `ES_HOST` is the hostname on which Elasticsearch is running.
-    - `ES_PORT` is the port on which Elasticsearch is running.
+    - `ES_HOST` is the hostname on which Elasticsearch is running (for mongo-connector < 2.3).
+    - `ES_PORT` is the port on which Elasticsearch is running (for mongo-connector < 2.3).
     - `SOLR_HOST` is the hostname on which Solr is running.
     - `SOLR_PORT` is the port on which Solr is running.
     - `MO_ADDRESS` is the address to use for Mongo Orchestration (i.e., hostname:port)
@@ -38,8 +38,8 @@ All the tests live in the `tests` directory. Here is an overview of what's in ea
 - `setup_cluster.py` does not contain any tests, but contains tools for setting up and tearing down the MongoDB clusters used in the tests.
 - `test_command_replication.py` tests how commands are passed and processed before being sent to a DocManager.
 - `test_config.py` tests the configuration file / command-line option parser.
-- `test_elastic.py` tests mongo-connector running against ElasticSearch
-- `test_elastic_doc_manager.py` contains unit tests for the Elastic DocManager
+- `test_elastic.py` tests mongo-connector running against ElasticSearch  (for mongo-connector < 2.3)
+- `test_elastic_doc_manager.py` contains unit tests for the Elastic DocManager  (for mongo-connector < 2.3)
 - `test_formatters.py` tests the Formatter classes, which can restructure MongoDB documents.
 - `test_mongo.py` tests mongo-connector running against MongoDB (as a destination system)
 - `test_mongo_connector.py` tests the front-end to mongo-connector (e.g., oplog progress file, command-line parsing, etc.)
