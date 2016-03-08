@@ -284,7 +284,12 @@ _Command-line equivalent: `-d`, `--doc-manager`_
 
 _Default: doc_manager_simulator_
 
-Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc_manager`, `solr_doc_manager`, `elastic_doc_manager`, and `doc_manager_simulator`. To write your own DocManager, see [Writing Your Own DocManager](https://github.com/10gen-labs/mongo-connector/wiki/Writing-Your-Own-DocManager).
+Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc_manager`, `solr_doc_manager`, and `doc_manager_simulator`. To write your own DocManager, see [Writing Your Own DocManager](https://github.com/10gen-labs/mongo-connector/wiki/Writing-Your-Own-DocManager).
+
+The `elastic_doc_manager` is included in mongo-connector versions < 2.3, and only supports Elastic 1.x. For mongo-connector versions >= 2.3, doc managers for Elastic 1.x and 2.x are available as plugins.
+
+Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager
+Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager
 
 #### `docManagers.<index>.targetURL`
 
