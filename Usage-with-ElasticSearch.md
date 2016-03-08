@@ -1,11 +1,12 @@
 ### The Basics
 
-NOTE: in mongo-connector versions < 2.3, the elastic doc manager was packaged as part of mongo-connector and only supports Elastic 1.x. In mongo-connector versions >= 2.3, the doc managers for Elastic 1.x and 2.x are available as plugins. For more information on how to install and run the elastic doc managers, please see the Elastic doc manager documentation for the version of Elastic you prefer. These doc managers will only work with mongo-connector 2.3.0+.
+_NOTE: in mongo-connector versions < 2.3, the elastic doc manager was packaged as part of mongo-connector and only supports Elastic 1.x. In mongo-connector versions >= 2.3, the doc managers for Elastic 1.x and 2.x are available as plugins. For more information on how to install and run the elastic doc managers, please see the Elastic doc manager documentation for the version of Elastic you prefer. These doc managers will only work with mongo-connector 2.3.0+._
 
-Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager
-Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager
+_Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager_
 
-Once the Elastic doc manager of your choice is installed, the following applies: 
+_Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager_
+
+_Once the Elastic doc manager of your choice is installed, the following applies: _
 
 Mongo Connector can replicate to Elasticsearch using the Elastic DocManager. The most basic usage is the following:
 
