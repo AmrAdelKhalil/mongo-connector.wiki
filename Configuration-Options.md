@@ -289,6 +289,7 @@ Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc
 The `elastic_doc_manager` is included in mongo-connector versions < 2.3, and only supports Elastic 1.x. For mongo-connector versions >= 2.3, doc managers for Elastic 1.x and 2.x are available as plugins.
 
 Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager
+
 Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager
 
 #### `docManagers.<index>.targetURL`
