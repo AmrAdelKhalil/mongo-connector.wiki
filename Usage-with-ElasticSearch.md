@@ -12,6 +12,10 @@ Mongo Connector can replicate to Elasticsearch using the Elastic DocManager. The
 
     mongo-connector -m localhost:27017 -t localhost:9200 -d elastic_doc_manager
 
+Or, if you are using the Elastic2 DocManager:
+
+    mongo-connector -m localhost:27017 -t localhost:9200 -d elastic2_doc_manager
+
 old usage (before 2.0 release):
 
     mongo-connector -m localhost:27017 -t localhost:9200 -d <your-doc-manager-folder>/elastic_doc_manager.py
