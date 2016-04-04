@@ -33,6 +33,7 @@ If you wanted to send all MongoDB documents to the "MyCore" core, you would do i
 
     mongo-connector -m localhost:27017 -t http://localhost:8983/solr/MyCore -d solr_doc_manager
 
+* Note that if you are running solr-5.5 you must add the core to the URL *
 This assumes there is a MongoDB [replica set](http://docs.mongodb.org/manual/tutorial/deploy-replica-set/) running on port 27017 and that Solr is running on port 8983 both on the local machine.
 
 ### Mongo Connector and schema.xml
