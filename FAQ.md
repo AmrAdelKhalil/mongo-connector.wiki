@@ -14,6 +14,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
 - [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
 - [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
+- [Why can't I use Mongo Connector with only the mongos?](#why-can't-i-use-mongo-connector-with-only-the-mongos)
 
 ### How do I re-sync all data from scratch?
 
@@ -142,4 +143,8 @@ need to run the first command several times:
 
 Mongo-connector works by tailing the oplogs in mongodb. While using namespaces, mongo-connector specifically looks for oplog entries tagged with the given namespace. For example, if you have used mongorestore to restore a whole database with multiple collections in it, mongodb write only one entry with the database name to the oplog. So, trying to use mongo-connector specifically on one collection wouldn't sync anything because there are no entries for that collection. So, make sure some kind of operations are performed on the namespace you are trying yo use.
 
+### Why can't I use Mongo Connector with only the mongos?
 
+Mongo-Connector must be able to read the oplogs, which live on the "local" database of each shard. The "local" database is not accessible through mongos, it can only be accessed by directly connecting to each shard. If you are getting the error "OperationFailure: not authorized on local to execute command { find: "oplog.rs", filter: {}, limit: 1, singleBatch: true }", then you are not able to connect to your shards. You can test this yourself by connecting to the mongos and running sh.status(). Try connecting directly to the shard addresses, if you cannot connect then mongo-connector will not be able to run.
+
+If you are running your cluster through Compose or another hosting tool, make sure that you are able to directly access your shards.
