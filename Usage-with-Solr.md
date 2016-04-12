@@ -103,3 +103,13 @@ Mongo Connector also provides the [`--auto-commit-interval`](https://github.com/
 
     # commit every write immediately
     mongo-connector --auto-commit-interval=0 -d solr_doc_manager -t http://localhost:8983/solr
+
+### Solr-5.5
+
+There are a few small changes between solr-4.9 and solr-5.5.
+
+1. The schema.xml file did not work with solr-5.5 until [this commit](https://github.com/mongodb-labs/mongo-connector/blob/cae9ee93b3227a1ee3af01b2d7b214fae7db9163/mongo_connector/doc_managers/schema.xml). If you are using an older version of our schema.xml file, please update.
+
+2. Solr-5.5 expects the core name to be appended to the solr address. Previously we were setting SOLR_URL to 'http://localhost:8983/solr', and with 5.5 we have to set SOLR_URL to 'http://localhost:8983/solr/\<mycore\>'.
+
+3. The way GridFS files are parsed has been changed. In 4.9 the data is stored in the 'content' field when copied to solr, in 5.5 it's copied to '\_text\_' and includes some meta-data.
