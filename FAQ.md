@@ -14,7 +14,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
 - [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
 - [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
-- [Why can't I use Mongo Connector with only the mongos?](#why-can't-i-use-mongo-connector-with-only-the-mongos)
+- [Why can't I use Mongo Connector with only the mongos?](#why-cant-i-use-mongo-connector-with-only-the-mongos)
 
 ### How do I re-sync all data from scratch?
 
