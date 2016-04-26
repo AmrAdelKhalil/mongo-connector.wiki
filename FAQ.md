@@ -155,7 +155,7 @@ If you are running your cluster through Compose or another hosting tool, make su
 We are collecting information from various users about their experiences using Mongo-Connector with Docker. Please check here before filing a new ticket.
 
 * `ServerSelectionTimeoutError: Could not reach any servers in [(u'344da2f17060', 27017)]. Replica set is configured with internal hostnames or IPs?` See [issue 391](https://github.com/mongodb-labs/mongo-connector/issues/391).
-* `ImportError: No module named 'mongo_connector.doc_managers. elastic_doc_manager' See [issue 436](https://github.com/mongodb-labs/mongo-connector/issues/436).
-* `Last entry no longer in oplog cannot recover!`: See [issue 287](https://github.com/mongodb-labs/mongo-connector/issues/287).
-* `ConnectionFailed: ConnectionError(('Connection aborted.', BadStatusLine("''",))) caused by: ProtocolError(('Connection aborted.', BadStatusLine("''",)))`: See [issue 251](https://github.com/mongodb-labs/mongo-connector/issues/251).
+* `ImportError: No module named 'mongo_connector.doc_managers. elastic_doc_manager` See [issue 436](https://github.com/mongodb-labs/mongo-connector/issues/436).
+* `Last entry no longer in oplog cannot recover!` See [issue 287](https://github.com/mongodb-labs/mongo-connector/issues/287).
+* `ConnectionFailed: ConnectionError(('Connection aborted.', BadStatusLine("''",))) caused by: ProtocolError(('Connection aborted.', BadStatusLine("''",)))` See [issue 251](https://github.com/mongodb-labs/mongo-connector/issues/251).
 
