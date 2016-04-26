@@ -15,6 +15,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
 - [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
 - [Why can't I use Mongo Connector with only the mongos?](#why-cant-i-use-mongo-connector-with-only-the-mongos)
+- [Using Mongo Connector with Docker] (#using-mongo-connector-with-docker)
 
 ### How do I re-sync all data from scratch?
 
@@ -148,3 +149,13 @@ Mongo-connector works by tailing the oplogs in mongodb. While using namespaces, 
 Mongo-Connector must be able to read the oplogs, which live on the "local" database of each shard. The "local" database is not accessible through mongos, it can only be accessed by directly connecting to each shard. If you are getting the error "OperationFailure: not authorized on local to execute command { find: "oplog.rs", filter: {}, limit: 1, singleBatch: true }", then you are not able to connect to your shards. You can test this yourself by connecting to the mongos and running sh.status(). Try connecting directly to the shard addresses, if you cannot connect then mongo-connector will not be able to run.
 
 If you are running your cluster through Compose or another hosting tool, make sure that you are able to directly access your shards.
+
+### Using Mongo Connector with Docker
+
+We are collecting information from various users about their experiences using Mongo-Connector with Docker. Please check here before filing a new ticket.
+
+* `ServerSelectionTimeoutError: Could not reach any servers in [(u'344da2f17060', 27017)]. Replica set is configured with internal hostnames or IPs?` See [issue 391](https://github.com/mongodb-labs/mongo-connector/issues/391).
+* `ImportError: No module named 'mongo_connector.doc_managers. elastic_doc_manager' See [issue 436](https://github.com/mongodb-labs/mongo-connector/issues/436).
+* `Last entry no longer in oplog cannot recover!`: See [issue 287](https://github.com/mongodb-labs/mongo-connector/issues/287).
+* `ConnectionFailed: ConnectionError(('Connection aborted.', BadStatusLine("''",))) caused by: ProtocolError(('Connection aborted.', BadStatusLine("''",)))`: See [issue 251](https://github.com/mongodb-labs/mongo-connector/issues/251).
+
