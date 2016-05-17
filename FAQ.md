@@ -117,11 +117,11 @@ as well as:
 
 On a server that *does* have internet access:
 
-    pip install --download /path/to/some/dir mongo-connector
+    python -m pip install --download /path/to/some/dir mongo-connector
 
 Then, on the offline server (which is connected to the first server):
 
-    pip install --no-index --find-links /path/to/some/dir mongo-connector
+    python -m pip install  --ignore-installed --no-index --find-links /path/to/some/dir mongo-connector
 
 **N.B.** Pip is available in standard Python build. However, if your offline
 server runs CentOS 6.x or any older Linux distro with Python 2.6.x, you might
