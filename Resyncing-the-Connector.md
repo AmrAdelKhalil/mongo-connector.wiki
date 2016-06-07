@@ -1,4 +1,4 @@
-This page describes when and how to re-sync mongo-connector. The most common reason to need to re-sync mongo-connector is that it couldn't replicate operations from the oplog fast enough. This can happen when there is a lot of write activity happening in MongoDB, such as when using `mongoimport`. Because the oplog is a [capped collection](http://docs.mongodb.org/manual/core/capped-collections/), older records are overwritten when the collection is full.
+This page describes when and how to re-sync mongo-connector. You'll need to do this if you see the error message _Last entry no longer in oplog cannot recover!_. The most common reason to need to re-sync mongo-connector is that it couldn't replicate operations from the oplog fast enough. This can happen when there is a lot of write activity happening in MongoDB, such as when using `mongoimport`. Because the oplog is a [capped collection](http://docs.mongodb.org/manual/core/capped-collections/), older records are overwritten when the collection is full.
 
 ## Avoiding Oplog Rollover
 
@@ -6,7 +6,7 @@ Mongo-connector can be more tolerant to short bursts of high write activity by [
 
 ## How to Perform a Re-Sync
 
-The only way to ensure that the data in your external system is consistent with what is in MongoDB is to delete and re-index all documents in the target. After all data is removed, you may delete the oplog progress file (usually called "config.txt") and re-start mongo-connector. Mongo-connector will then perform a collection dump, re-indexing all your data. _Be careful and double-check that you are deleting only and exactly what you mean to delete._
+The only way to ensure that the data in your external system is consistent with what is in MongoDB is to delete and re-index all documents in the target. After all data is removed, you may delete the oplog progress file (usually called "oplog.timestamp") and re-start mongo-connector. Mongo-connector will then perform a collection dump, re-indexing all your data. _Be careful and double-check that you are deleting only and exactly what you mean to delete._
 
 ### MongoDB
 
