@@ -29,7 +29,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 
 ### My oplog progress file always seems really out of date. What's going on?
 
-Mongo Connector updates the oplog progress file (called `config.txt`, by default) whenever its cursor into the MongoDB oplog is closed. Note that this may come long after Mongo Connector has read and processed all entries currently in the oplog. This is due to the connector's use of a [tailable cursor](http://docs.mongodb.org/manual/tutorial/create-tailable-cursor/), which can be re-used to retrieve documents that arrive in the oplog even after the cursor is created. Thus, you **cannot rely on the progress file being updated automatically after the oplog is exhausted**.
+Mongo Connector updates the oplog progress file (called `oplog.timestamp`, by default) whenever its cursor into the MongoDB oplog is closed. Note that this may come long after Mongo Connector has read and processed all entries currently in the oplog. This is due to the connector's use of a [tailable cursor](http://docs.mongodb.org/manual/tutorial/create-tailable-cursor/), which can be re-used to retrieve documents that arrive in the oplog even after the cursor is created. Thus, you **cannot rely on the progress file being updated automatically after the oplog is exhausted**.
 
 Instead, Mongo Connector provides the `--batch-size` option with which you can specify the maximum number of documents Mongo Connector may process before having to record its progress. For example, if you wanted to make sure that Mongo Connector records its progress at least every 100 operations in the oplog, you could run:
 
