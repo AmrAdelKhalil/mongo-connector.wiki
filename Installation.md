@@ -21,6 +21,8 @@ You can make `mongo-connector` run as a Linux daemon that is started when your s
 
 1. Edit [config.json](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options) to your liking.
 2. Run `python setup.py install_service`.
+3. Run  `chmod +x  /etc/init.d/mongo-connector` or chmod +x script/mongo-connector before step2.
+4. `update-rc.d mongo-connector defaults` to make sure the boot config is updated.If elasticsearch has install,we shoule start mongo-connector after elasticsearch with `update-rc.d mongo-connector defaults 96 20`.
 
 This creates a "mongo-connector" entry in /etc/init.d and copies the "config.json" file to /etc/mongo-connector.json. This has been tested so far on Fedora, Debian, and CentOS but should work on similar systems.
 
