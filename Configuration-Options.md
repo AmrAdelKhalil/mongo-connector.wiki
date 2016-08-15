@@ -98,7 +98,16 @@ _Command-line equivalent: `-i`, `--fields`_
 
 _Default: all fields_
 
-Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included.
+Comma-separated list of fields to read from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included. This option is mutually exclusive with the `exclude_fields` option.
+
+#### `exclude_fields`
+
+_Command-line equivalent: `-e`, `--exclude_fields`_
+
+_Default: empty_
+
+Comma-separated list of fields to exclude from MongoDB documents. This option can be used to select just a few fields out of every document. Note that the `_id` field, and the `ns` and `_ts` fields for Solr, will always be included. This option is mutually exclusive with the `fields` option.
+
 
 #### `timezoneAware`
 
