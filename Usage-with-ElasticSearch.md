@@ -24,7 +24,9 @@ This assumes there is a MongoDB replica set running on port 27017 and that Elast
 
 ### Elasticsearch Indexes, Mappings, and Types
 
-Mongo Connector gives each MongoDB database its own index in Elasticsearch. Each MongoDB collection becomes its own mapping type. For example, documents from the collection `kittens` in the database `animals` will put into the `animals` index in Elasticsearch with a mapping type of `kittens`.
+Mongo Connector gives each MongoDB database its own index in Elasticsearch. Each MongoDB collection becomes its own mapping type. For example, documents from the collection `kittens` in the database `animals` will put into the `animals` index in Elasticsearch with a mapping type of `kittens`. Mongo Connector also stores metadata in another index called `mongodb_meta` by default (this can be configured by setting `meta_index_name` in the `args` document in the [doc manager config](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexargs).
+
+You can set up all the indexes you want in advance, or you can have Mongo Connector create them automatically for you. If you want Mongo Connector to be able to create indexes automatically, make sure that [`action.auto_create_index`](https://www.elastic.co/guide/en/elasticsearch/guide/current/_creating_an_index.html) is set to `true` in your `elasticsearch.yml`.
 
 #### Using Elasticsearch for Geo Queries
 
