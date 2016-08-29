@@ -85,6 +85,13 @@ self.elastic = Elasticsearch(hosts=[url], timeout=200)
 ```
 
 ### Signing Requests to AWS Elasticsearch Service
+You must install the Elastic DocManager with extra dependencies to use this feature:
+
+    pip install elastic-doc-manager[aws]
+
+Or, if you are using the Elastic2 DocManager:
+
+    pip install elastic2-doc-manager[aws]
 
 Both Elasticsearch 1.5.2 and 2.3 versions that&mdash;at the time of this writing&mdash;are provided by Amazon Elasticsearch Service through AWS are suported by [elastic-doc-manager](https://github.com/mongodb-labs/elastic-doc-manager) (for version 1.x) and [elastic2-doc-manager](https://github.com/mongodb-labs/elastic2-doc-manager) (for 2.x), respectively. The [`args` option](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexargs) for each doc manager accepts an `aws` object with a required `region` key and&mdash;optionally&mdash;an `access_id` and `secret_key` corresponding to your AWS credentials.
 
