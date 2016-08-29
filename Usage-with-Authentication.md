@@ -9,7 +9,7 @@ Providing the password on the command-line is __not recommended__, since it will
                     --admin-username <administrator username> \
                     --password <administrator password>
 
-Alternatively, you may specify the password in Mongo Connector's [configuration file](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-File) under [`authentication.password`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-File#authenticationpassword). This will keep it safe from programs like `ps`.
+Alternatively, you may specify the password in Mongo Connector's [configuration file](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration%20Options) under [`authentication.password`](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration%20Options#authenticationpassword). This will keep it safe from programs like `ps`.
 
 #### Providing a Password File
 
