@@ -83,3 +83,33 @@ This results in the Elastic client in `elastic_doc_manager.py` being created as:
 ```python
 self.elastic = Elasticsearch(hosts=[url], timeout=200)
 ```
+
+### Signing Requests to AWS Elasticsearch Service
+
+Both Elasticsearch 1.5.2 and 2.3 versions that&mdash;at the time of this writing&mdash;are provided by Amazon Elasticsearch Service through AWS are suported by [elastic-doc-manager](https://github.com/mongodb-labs/elastic-doc-manager) (for version 1.x) and [elastic2-doc-manager](https://github.com/mongodb-labs/elastic2-doc-manager) (for 2.x), respectively. The [`args` option](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexargs) for each doc manager accepts an `aws` object with a required `region` key and&mdash;optionally&mdash;an `access_id` and `secret_key` corresponding to your AWS credentials.
+
+_**Note:**_ If `access_id` and `secret_key` are unspecified, the credentials found in the `~/.aws/credentials` file (if any) for the user running mongo-connector will be used instead, which may be the behavior that you want, particularly if you've already used [AWS CLI](https://aws.amazon.com/cli/).
+
+#### Example AWS Usage
+
+The following is an example of using AWS Elasticsearch service running Elasticsearch 1.5.2 using [elastic-doc-manager](https://github.com/mongodb-labs/elastic-doc-manager). The same `args` apply to both `elastic-doc-manager` and [`elastic2-doc-manager`](https://github.com/mongodb-labs/elastic2-doc-manager).
+
+```json
+...
+  "docManagers": [
+    {
+      "docManager": "elastic_doc_manager",
+      "targetURL": "https://search-my-domain-29tg824978g24924t42.us-east-1.es.amazonaws.com/",
+      "args": {
+        "aws": {
+            "region": "us-east-1",
+            "access_id": "ACCESS_ID",
+            "secret_key": "SECRET_KEY"
+        }
+      }
+    }
+  ]
+  ...
+```
+
+As stated above, the `access_id` and `secret_key` arguments are optional if you are using credentials stored in `~/.aws/credentials` **for the user running** the `mongo-connector` instance.
