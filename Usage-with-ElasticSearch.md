@@ -120,3 +120,14 @@ The following is an example of using AWS Elasticsearch service running Elasticse
 ```
 
 As stated above, the `access_id` and `secret_key` arguments are optional if you are using credentials stored in `~/.aws/credentials` **for the user running** the `mongo-connector` instance.
+
+### Common Issues
+
+##### `OperationFailed: TransportError(404, u'index_not_found_exception')...`
+
+This error will occur if mongo-connector makes a request to an Elastic index that doesn't exist. If [`action.auto_create_index`](https://www.elastic.co/guide/en/elasticsearch/guide/current/_creating_an_index.html#_creating_an_index) is `true` in your elasticsearch.yml, then mongo-connector can create indexes automatically for you. However, you can also create all the indexes ahead of time yourself. You'll need to create:
+
+- A `mongodb_meta` index (used internally by mongo-connector)
+- One index for each database being copied by mongo-connector
+
+Do this before running mongo-connector to prevent getting a `TransportError(404, u'index_not_found_exception')`
