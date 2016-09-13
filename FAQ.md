@@ -162,4 +162,4 @@ We are collecting information from various users about their experiences using M
 
 ### `InvalidBSON: date value out of range`
 
-This happens when decoding a document that contains a date value that is outside the range that can be represented with Python datetimes. For example, a year greater than 9999. Since the issue is with Python datetimes, there isn't much that mongo-connector itself can do about it. To work around the issue, install the [PyMongo C extensions](http://api.mongodb.com/python/current/installation.html).
+This happens when decoding a document that contains a date value that is outside the range that can be represented with Python datetimes. For example, a year greater than 9999. Since the issue is with Python datetimes, there isn't much that mongo-connector itself can do about it. To work around the issue, install the [PyMongo C extensions](http://api.mongodb.com/python/current/installation.html). The Python C API allows the creation of datetimes to represent a wider range of dates.
