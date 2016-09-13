@@ -51,7 +51,7 @@ _Command-line equivalent: `-o`, `--oplog-ts`_
 
 _Default: oplog.timestamp_
 
-The path to the oplog progress file. 
+The path to the oplog progress file. **Note**: backslashes must be escaped, eg ``"C:\\path\\to\\oplog.timestamp"``.
 
 #### `noDump`
 
@@ -133,7 +133,7 @@ _Command-line equivalent: `--logfile`_
 
 _Default: mongo-connector.log_
 
-The path to Mongo Connector's log file. This option only applies if `logging.type` is "file".
+The path to Mongo Connector's log file. This option only applies if `logging.type` is "file". **Note**: backslashes must be escaped, eg ``"C:\\path\\to\\mongo-connector.log"``.
 
 #### `logging.rotationWhen`
 
