@@ -16,6 +16,7 @@ This document encompasses many of the frequently asked questions (FAQs) about Mo
 - [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
 - [Why can't I use Mongo Connector with only the mongos?](#why-cant-i-use-mongo-connector-with-only-the-mongos)
 - [Using Mongo Connector with Docker] (#using-mongo-connector-with-docker)
+- [`InvalidBSON: date value out of range`](#invalidbson-date-value-out-of-range)
 
 ### How do I re-sync all data from scratch?
 
@@ -159,3 +160,6 @@ We are collecting information from various users about their experiences using M
 * `Last entry no longer in oplog cannot recover!` See [issue 287](https://github.com/mongodb-labs/mongo-connector/issues/287).
 * `ConnectionFailed: ConnectionError(('Connection aborted.', BadStatusLine("''",))) caused by: ProtocolError(('Connection aborted.', BadStatusLine("''",)))` See [issue 251](https://github.com/mongodb-labs/mongo-connector/issues/251).
 
+### `InvalidBSON: date value out of range`
+
+This happens when decoding a document that contains a date value that is outside the range that can be represented with Python datetimes. For example, a year greater than 9999. Since the issue is with Python datetimes, there isn't much that mongo-connector itself can do about it. To work around the issue, install the [PyMongo C extensions](http://api.mongodb.com/python/current/installation.html).
