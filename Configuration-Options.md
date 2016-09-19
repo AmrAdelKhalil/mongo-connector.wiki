@@ -258,9 +258,19 @@ _Command-line equivalent: `-n`, `--namespace-set`_
 
 _Default: all namespaces_
 
-List of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections. 
+List of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections. Each namespace may contain a single wildcard (`*`) which matches any characters. For example, `db_*.foo` matches `db_bar.foo` and `db_a.foo`. Cannot be used in combination with `namespaces.exclude`.
 
-Usage Examples: `-n test.test,alpha.foo` on the command line or `["test.test", "alpha.foo"]` in a config file.
+Usage Examples: `-n test.test,alpha.*,db_*.foo` on the command line or `["test.test", "alpha.*", "db_*.foo"]` in a config file.
+
+#### `namespaces.exclude`
+
+_Command-line equivalent: `-x`, `--exclude-namespace-set`_
+
+_Default: no namespaces_
+
+List of collections to not read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will not exclude any name. Each namespace may contain a single wildcard (`*`) which matches any characters. For example, `db_*.foo` matches `db_bar.foo` and `db_a.foo`. Cannot be used in combination with `namespaces.include`.
+
+Usage Examples: `-x test.test,alpha.*,db_*.foo` on the command line or `["test.test", "alpha.*", "db_*.foo"]` in a config file.
 
 #### `namespaces.mapping`
 
@@ -268,7 +278,18 @@ _Command-line equivalent: `-g`, `--dest-namespace-set`_
 
 _Default: no mapping_
 
-Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively at the destination according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur.
+Comma-separated list of new names to use for each collection. Each namespace provided in `namespaces.include` will be renamed respectively at the destination according to this list. This option may only be used with `namespaces.include`, and both options must include the same number of names. By default, no renaming will occur. If the source namespace contains a wildcard (`*`), then the destination must also contain a wildcard (`*`) which will be replaced during the renaming. Consider for example this config:
+```json
+{
+  "namespaces": {
+    "include": ["db.col", "company.*"],
+    "mapping": {
+      "company.*": "company_*.col"
+    }
+  }
+}
+```
+Reading the `company.employees` collection from MongoDB, will be renamed and sent to the target system as `company_employees.col` instead. This may be useful if you want each collection to be mapped to a different Elasticsearch index.
 
 Note that when replicating to Elasticsearch, the MongoDB database name, which will become the Elasticsearch index name, is always made lowercase.
 
