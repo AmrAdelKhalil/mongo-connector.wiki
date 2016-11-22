@@ -48,18 +48,37 @@ Since any [MongoDB connection string](http://docs.mongodb.org/manual/reference/c
 
 ### Required Permissions
 
-Mongo Connector authenticates only as one user. What [privileges](http://docs.mongodb.org/manual/reference/privilege-actions/) the user needs depend on the type of MongoDB cluster from which you're reading. The following table explains what privileges are needed in what scenario, and what the default [built-in role](http://docs.mongodb.org/manual/reference/built-in-roles/) for MongoDB is granting this permission:
+Mongo Connector authenticates only as one user. The simplest way to get mongo-connector running is to create a user with the [backup](http://docs.mongodb.org/manual/reference/built-in-roles/#backup) role:
+
+        $ mongo
+        replset:PRIMARY> db.getSiblingDB("admin").createUser({
+          user: "mongo-connector-username",
+          pwd: "password",
+          roles: ["backup"]
+        })
+
+The combination of the [clusterManager](http://docs.mongodb.org/manual/reference/built-in-roles/#clusterManager) and [readAnyDatabase](http://docs.mongodb.org/manual/reference/built-in-roles/#readAnyDatabase) roles also includes all the privileges that the Mongo Connector user requires:
+
+        $ mongo
+        replset:PRIMARY> db.getSiblingDB("admin").createUser({
+          user: "mongo-connector-username",
+          pwd: "password",
+          roles: ["clusterManager", "readAnyDatabase"]
+        })
+
+The following table explains what [privileges](http://docs.mongodb.org/manual/reference/privilege-actions/) are needed and what the [built-in role](http://docs.mongodb.org/manual/reference/built-in-roles/) for MongoDB grants this privilege:
 
 |Privilege Needed                     |Reason                                                                              |Built-in Role                                         |
 |-------------------------------------|------------------------------------------------------------------------------------|------------------------------------------------------|
-|[`listShards`][listShards]           |Required if connecting from a sharded cluster.                                      |[`clusterManager`][clusterManager]                    |
-|[`listDatabases`][listDatabases]     |Required to determine what databases to read from if no `--namespace-set` is given. |[`readAnyDatabase`][readAnyDatabase]                  |
-|read the `local.oplog.rs` collection |Required for tailing the oplog.                                                     |[`clusterManager`][clusterManager]                    |
-|[`find`][find]                       |Required to read the specified collections given in `--namespace-set`.              |[`read`][read] or [`readAnyDatabase`][readAnyDatabase]|
+|[`listShards`][listShards]  |Required if the source is a sharded cluster.  | [`backup`][backup] or [`clusterManager`][clusterManager]                    |
+|[`listDatabases`][listDatabases] |Required to determine what databases to read from if no `--namespace-set` is given. |[`backup`][backup] or [`readAnyDatabase`][readAnyDatabase] |
+|[`find`][find] on the `local.oplog.rs` collection |Required for tailing the oplog. | [`backup`][backup] or [`clusterManager`][clusterManager] and [`readAnyDatabase`][readAnyDatabase] or [`read@local`][read] |
+|[`find`][find] | Required to read the specified collections given in `--namespace-set`. | [`backup`][backup] or [`read`][read] or [`readAnyDatabase`][readAnyDatabase]|
 
 [listShards]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listShards
 [listDatabases]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.listDatabases
 [find]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.find
+[backup]: http://docs.mongodb.org/manual/reference/built-in-roles/#backup
 [clusterManager]: http://docs.mongodb.org/manual/reference/built-in-roles/#clusterManager
 [readAnyDatabase]: http://docs.mongodb.org/manual/reference/built-in-roles/#readAnyDatabase
 [read]: http://docs.mongodb.org/manual/reference/built-in-roles/#read
