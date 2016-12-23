@@ -2,6 +2,12 @@ _NOTE: in mongo-connector versions < 2.5, the Solr doc manager was packaged as p
 
 _Solr doc manager: https://github.com/mongodb-labs/solr-doc-manager_
 
+### Installation
+
+_New in mongo-connector 2.5.0_, to install mongo-connector with the solr-doc-manager run:
+
+``pip install 'mongo-connector[solr]'``
+
 ### Setup
 
 ##### Create Solr cores
