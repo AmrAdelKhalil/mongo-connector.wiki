@@ -12,7 +12,7 @@ _New in Mongo Connector 2.5.0_
 
 The install command is different depending on the version of Elasticsearch you are targeting.
 
-_New in elastic2-doc-manager 0.3.0_, support for Elasticsearch 5.x. Install with ``pip install 'mongo-connector[elastic5]'`` or pip install 'elastic2-doc-manager[elastic5]' but continue to use the `elastic2_doc_manager` as the [doc manager module name](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexdocmanager)
+_New in elastic2-doc-manager 0.3.0_, support for Elasticsearch 5.x. Install with ``pip install 'mongo-connector[elastic5]'`` but continue to use the `elastic2_doc_manager` as the [doc manager module name](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexdocmanager)
 
  
 | Elasticsearch Version            |            Install Command                      | Doc Manager Module       |
