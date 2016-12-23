@@ -14,15 +14,13 @@ The install command is different depending on the version of Elasticsearch you a
 
 _New in elastic2-doc-manager 0.3.0_, support for Elasticsearch 5.x. Install with ``pip install 'mongo-connector[elastic5]'`` but continue to use the `elastic2_doc_manager` as the [doc manager module name](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexdocmanager)
 
- 
-| Elasticsearch Version            |            Install Command                      | Doc Manager Module       |
-|----------------------------------|-------------------------------------------------|--------------------------|
-| Elasticsearch 1.x                | ``pip install 'mongo-connector[elastic]'``      | ``elastic_doc_manager``  |
-| Amazon Elasticsearch 1.x Service | ``pip install 'mongo-connector[elastic-aws]'``  | ``elastic_doc_manager``  |
-| Elasticsearch 2.x                | ``pip install 'mongo-connector[elastic2]'``     | ``elastic2_doc_manager`` |
-| Amazon Elasticsearch 2.x Service | ``pip install 'mongo-connector[elastic2-aws]'`` | ``elastic2_doc_manager`` |
-| Elasticsearch 5.x                | ``pip install 'mongo-connector[elastic5]'``     | ``elastic2_doc_manager`` |
-
+| Elasticsearch Version            |            Install Command                      |
+|----------------------------------|-------------------------------------------------|
+| Elasticsearch 1.x                | ``pip install 'mongo-connector[elastic]'``      |
+| Amazon Elasticsearch 1.x Service | ``pip install 'mongo-connector[elastic-aws]'``  |
+| Elasticsearch 2.x                | ``pip install 'mongo-connector[elastic2]'``     |
+| Amazon Elasticsearch 2.x Service | ``pip install 'mongo-connector[elastic2-aws]'`` |
+| Elasticsearch 5.x                | ``pip install 'mongo-connector[elastic5]'``     |
 
 ### The Basics
 
