@@ -1,4 +1,4 @@
-_NOTE: in mongo-connector versions < 2.5, the Solr doc manager was packaged as part of mongo-connector. In mongo-connector versions >= 2.5, the solr doc manager is available as a plugin. For more information on how to install the solr doc managers, please see the solr doc manager documentation._
+_NOTE: in mongo-connector versions < 2.5.0, the Solr doc manager was packaged as part of mongo-connector. In mongo-connector versions >= 2.5.0, the solr doc manager is available as a plugin. For more information on how to install the solr doc managers, please see the solr doc manager documentation._
 
 _Solr doc manager: https://github.com/mongodb-labs/solr-doc-manager_
 
