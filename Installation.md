@@ -6,28 +6,20 @@ This installs the version from PyPi:
 
     pip install mongo-connector
 
-### Target System Dependencies
+### Installing Dependencies
 
 The install command can be customized to include the doc managers
-and any other extra dependencies for the target system.
+and any other extra dependencies for your target system.
 
-+----------------------------------+-------------------------------------------------+
-|         Target System            |            Install Command                      |
-+==================================+=================================================+
+|Target System                     | Install Command                                 |
+|----------------------------------|-------------------------------------------------|
 | MongoDB                          | ``pip install mongo-connector``                 |
-+----------------------------------+-------------------------------------------------+
 | Elasticsearch 1.x                | ``pip install 'mongo-connector[elastic]'``      |
-+----------------------------------+-------------------------------------------------+
 | Amazon Elasticsearch 1.x Service | ``pip install 'mongo-connector[elastic-aws]'``  |
-+----------------------------------+-------------------------------------------------+
 | Elasticsearch 2.x                | ``pip install 'mongo-connector[elastic2]'``     |
-+----------------------------------+-------------------------------------------------+
 | Amazon Elasticsearch 2.x Service | ``pip install 'mongo-connector[elastic2-aws]'`` |
-+----------------------------------+-------------------------------------------------+
 | Elasticsearch 5.x                | ``pip install 'mongo-connector[elastic5]'``     |
-+----------------------------------+-------------------------------------------------+
 | Solr                             | ``pip install 'mongo-connector[solr]'``         |
-+----------------------------------+-------------------------------------------------+
 
 ### Installation from Github
 
