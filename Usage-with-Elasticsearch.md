@@ -6,6 +6,24 @@ _Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager_
 
 _Once the Elastic doc manager of your choice is installed, the following applies for running them:_
 
+### Installation
+
+_New in Mongo Connector 2.5.0_
+
+The install command is different depending on the version of Elasticsearch you are targeting.
+
+_New in elastic2-doc-manager 0.3.0_, support for Elasticsearch 5.x. Install with ``pip install 'mongo-connector[elastic5]'`` or pip install 'elastic2-doc-manager[elastic5]' but continue to use the `elastic2_doc_manager` as the [doc manager module name](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexdocmanager)
+
+ 
+| Elasticsearch Version            |            Install Command                      | Doc Manager Module       |
+|----------------------------------|-------------------------------------------------|--------------------------|
+| Elasticsearch 1.x                | ``pip install 'mongo-connector[elastic]'``      | ``elastic_doc_manager``  |
+| Amazon Elasticsearch 1.x Service | ``pip install 'mongo-connector[elastic-aws]'``  | ``elastic_doc_manager``  |
+| Elasticsearch 2.x                | ``pip install 'mongo-connector[elastic2]'``     | ``elastic2_doc_manager`` |
+| Amazon Elasticsearch 2.x Service | ``pip install 'mongo-connector[elastic2-aws]'`` | ``elastic2_doc_manager`` |
+| Elasticsearch 5.x                | ``pip install 'mongo-connector[elastic5]'``     | ``elastic2_doc_manager`` |
+
+
 ### The Basics
 
 Mongo Connector can replicate to Elasticsearch using the Elastic DocManager. The most basic usage is the following:
@@ -87,15 +105,15 @@ self.elastic = Elasticsearch(hosts=[url], timeout=200)
 ### Signing Requests to AWS Elasticsearch Service
 You must install the Elastic DocManager with extra dependencies to use this feature:
 
-    pip install elastic-doc-manager[aws]
+    pip install mongo-connector[elastic-aws]
 
 Or, if you are using the Elastic2 DocManager:
 
-    pip install elastic2-doc-manager[aws]
+    pip install mongo-connector[elastic2-aws]
 
-Both Elasticsearch 1.5.2 and 2.3 versions that&mdash;at the time of this writing&mdash;are provided by Amazon Elasticsearch Service through AWS are suported by [elastic-doc-manager](https://github.com/mongodb-labs/elastic-doc-manager) (for version 1.x) and [elastic2-doc-manager](https://github.com/mongodb-labs/elastic2-doc-manager) (for 2.x), respectively. The [`args` option](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexargs) for each doc manager accepts an `aws` object with a required `region` key and&mdash;optionally&mdash;an `access_id` and `secret_key` corresponding to your AWS credentials.
+Both Elasticsearch 1.5.2 and 2.3 versions that, at the time of this writing, are provided by Amazon Elasticsearch Service through AWS are suported by [elastic-doc-manager](https://github.com/mongodb-labs/elastic-doc-manager) (for version 1.x) and [elastic2-doc-manager](https://github.com/mongodb-labs/elastic2-doc-manager) (for 2.x), respectively. The [`args` option](https://github.com/mongodb-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexargs) for each doc manager accepts an `aws` object with a required `region_name` key and, optionally, an `aws_access_key_id` and `aws_secret_access_key` and/or `profile_name` corresponding to your AWS credentials. More specifically, a [`boto3.session.Session`](http://boto3.readthedocs.io/en/latest/reference/core/session.html#boto3.session.Session) is created with the keyword arguments from the `aws` object.
 
-_**Note:**_ If `access_id` and `secret_key` are unspecified, the credentials found in the `~/.aws/credentials` file (if any) for the user running mongo-connector will be used instead, which may be the behavior that you want, particularly if you've already used [AWS CLI](https://aws.amazon.com/cli/).
+_**Note:**_ If `aws_access_key_id` and `aws_secret_access_key` are unspecified, the credentials found in the `~/.aws/credentials` file (if any) for the user running mongo-connector will be used instead, which may be the behavior that you want, particularly if you've already used [AWS CLI](https://aws.amazon.com/cli/).
 
 #### Example AWS Usage
 
@@ -109,9 +127,9 @@ The following is an example of using AWS Elasticsearch service running Elasticse
       "targetURL": "https://search-my-domain-29tg824978g24924t42.us-east-1.es.amazonaws.com/",
       "args": {
         "aws": {
-            "region": "us-east-1",
-            "access_id": "ACCESS_ID",
-            "secret_key": "SECRET_KEY"
+            "region_name": "us-east-1",
+            "aws_access_key_id": "ACCESS_ID",
+            "aws_secret_access_key": "SECRET_KEY"
         }
       }
     }
@@ -119,7 +137,7 @@ The following is an example of using AWS Elasticsearch service running Elasticse
   ...
 ```
 
-As stated above, the `access_id` and `secret_key` arguments are optional if you are using credentials stored in `~/.aws/credentials` **for the user running** the `mongo-connector` instance.
+As stated above, the `aws_access_key_id` and `aws_secret_access_key` arguments are optional if you are using credentials stored in `~/.aws/credentials` **for the user running** the `mongo-connector` instance.
 
 ### Common Issues
 
