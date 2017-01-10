@@ -100,7 +100,7 @@ This results in the Elastic client in `elastic_doc_manager.py` being created as:
 self.elastic = Elasticsearch(hosts=["localhost:9200"], timeout=200)
 ```
 
-#### Passing Multiple Elasticsearch Hosts
+#### Connecting to Multiple Elasticsearch Hosts
 
 _New in Elastic Doc Managers 0.3.0_, support for connecting to multiple Elasticsearch hosts:
 
