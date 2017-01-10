@@ -81,7 +81,6 @@ Mongo Connector also provides the `--auto-commit-interval` option to override an
 The Elastic DocManager wraps the [Python Elastic client](http://elasticsearch-py.readthedocs.org/en/master/) and allow you to pass arbitrary options to its constructor in the mongo-connector config file. The constructor options are passed in a JSON object under the key `args.clientOptions`. For example, if you wish to set the `timeout` option to 200:
 
 ```
-  ...
   "docManagers": [
     {
       "docManager": "elastic_doc_manager",
@@ -91,7 +90,6 @@ The Elastic DocManager wraps the [Python Elastic client](http://elasticsearch-py
       }
     }
   ]
-  ...
 ```
 
 This results in the Elastic client in `elastic_doc_manager.py` being created as:
@@ -105,7 +103,6 @@ Elasticsearch(hosts=["localhost:9200"], timeout=200)
 _New in Elastic Doc Managers 0.3.0_, support for connecting to multiple Elasticsearch hosts:
 
 ```
-  ...
   "docManagers": [
     {
       "docManager": "elastic2_doc_manager",
@@ -115,7 +112,6 @@ _New in Elastic Doc Managers 0.3.0_, support for connecting to multiple Elastics
       }
     }
   ]
-  ...
 ```
 
 This results in the Elastic client in `elastic2_doc_manager.py` being created as:
@@ -123,6 +119,24 @@ This results in the Elastic client in `elastic2_doc_manager.py` being created as
 ```python
 Elasticsearch(hosts=["host1:9200", "host2:9200"], timeout=200)
 ```
+
+To configure the client to connect to "host1:9200" and "host2:9200" and then [sniff new hosts](http://elasticsearch-py.readthedocs.io/en/2.4.0/index.html#sniffing):
+```
+  "docManagers": [
+    {
+      "docManager": "elastic2_doc_manager",
+      "targetURL": ["host1:9200", "host2:9200"],
+      "args": {
+        "clientOptions": {
+           "sniff_on_start": true,
+           "sniff_on_connection_fail": true,
+           "sniffer_timeout": 60
+        }
+      }
+    }
+  ]
+```
+
 
 ### Signing Requests to AWS Elasticsearch Service
 You must install the Elastic DocManager with extra dependencies to use this feature:
