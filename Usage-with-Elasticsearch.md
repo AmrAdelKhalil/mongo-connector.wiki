@@ -97,7 +97,31 @@ The Elastic DocManager wraps the [Python Elastic client](http://elasticsearch-py
 This results in the Elastic client in `elastic_doc_manager.py` being created as:
 
 ```python
-self.elastic = Elasticsearch(hosts=[url], timeout=200)
+self.elastic = Elasticsearch(hosts=["localhost:9200"], timeout=200)
+```
+
+#### Passing Multiple Elasticsearch Hosts
+
+_New in Elastic Doc Managers 0.3.0_, support for connecting to multiple Elasticsearch hosts:
+
+```
+  ...
+  "docManagers": [
+    {
+      "docManager": "elastic2_doc_manager",
+      "targetURL": ["host1:9200", "host2:9200"],
+      "args": {
+        "clientOptions": {"timeout": 200}
+      }
+    }
+  ]
+  ...
+```
+
+This results in the Elastic client in `elastic2_doc_manager.py` being created as:
+
+```python
+self.elastic = Elasticsearch(hosts=["host1:9200", "host2:9200"], timeout=200)
 ```
 
 ### Signing Requests to AWS Elasticsearch Service
