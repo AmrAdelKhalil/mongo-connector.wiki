@@ -252,15 +252,171 @@ Policy for validating SSL certificates provided from the other end of the connec
 
 ### Configure Namespaces
 
+#### `namespaces`
+
+_Default: Include all namespaces except system and GridFS collections._
+
+**_NEW in 2.5.0:_** The `namespaces` configuration option is used to control
+how and which MongoDB
+[namespaces](https://docs.mongodb.com/manual/reference/glossary/#namespace)
+are replicated. By default, Mongo Connector will replicate all namespaces except
+for system and GridFS collections. Namespaces should be given as
+`database_name.collection_name`. Each namespace may contain a single wildcard
+(`*`) which matches any characters. For example, `db_*.foo` matches
+`db_bar.foo` and `db_a.foo`.
+
+#### Excluding Namespaces
+
+_Command-line equivalent: `-x`, `--exclude-namespace-set`_
+
+To prevent replication of a set of namespaces, add `"db.collection": false`
+to the `"namespaces"` config object.
+
+Example:
+
+```json
+{
+  "namespaces": {
+    "excluded.collection": false,
+    "excluded_database.*": false,
+    "*.exclude_collection_from_every_database": false,
+  }
+}
+```
+
+Command line: `-x 'excluded.collection,excluded_database.*,*.exclude_collection_from_every_database'`
+
+#### Including Namespaces
+
+_Command-line equivalent: `-n`, `--namespace-set`_
+
+To replicate only a specific set of namespaces, add `"db.collection": true`,
+`"db.collection": "db.collection"`, or `"db.collection": {}` to the `"namespaces"`
+config object. Included namespaces support additional options such as renaming,
+GridFS, and filtering fields in documents.
+
+Config file usage:
+
+```json
+{
+  "namespaces": {
+    "included.collection1": true,
+    "included.collection2": {},
+    "included_wildcard.*": true
+  }
+}
+```
+
+Command line usage: `-n 'included.collection1,included.collection2,included_wildcard.*'`
+
+#### Renaming Namespaces
+
+To rename a namespace, add `"db.collection": "db.new_collection"` or
+`"db.collection": {"rename": "db.new_collection"}`. By default, no renaming
+will occur. Renaming works with wildcard (`*`) namespaces with the following
+limitation: if the source namespace contains a wildcard in the collection name,
+then the destination must also contain a wildcard in the collection name.
+The same is true for a wildcard in a database name.
+
+Renamed namespaces can also specify fields to include or exclude.
+
+**Note:** mongo-connector 2.5.0 does not support renaming GridFS collections.
+
+Config file usage:
+
+```json
+{
+  "namespaces": {
+    "renamed.collection1": "something.else1",
+    "renamed.collection2": {
+      "rename": "something.else2"
+    },
+    "renamed_wildcard.*": {
+      "rename": "new_name.*"
+    }
+  }
+}
+```
+
+**Note:** when replicating to Elasticsearch, the MongoDB database name,
+which will become the Elasticsearch index name, is always made lowercase.
+
+#### GridFS Namespaces
+
+_Command-line equivalent: `--gridfs-set`_
+
+GridFS collections are not replicated by default. To include a GridFS
+collection, add `"gridfs": true` to the options for that namespace. For
+example, if GridFS metadata is stored in the `test.fs.files` collection,
+and chunks are stored in the `test.fs.chunks` collection, add
+`"test.fs": {"gridfs": true}`. To include all GridFS collections in the
+`test` database, add `"test.*": {"gridfs": true}`.
+
+Config file usage:
+
+```json
+{
+  "namespaces": {
+    "gridfs.collection": {"gridfs": true},
+    "gridfs_wildcard.*": {"gridfs": true}
+  }
+}
+```
+
+Command line usage: `--gridfs-set 'gridfs.collection,gridfs_wildcard.*'`
+
+#### Filtering Documents per Namespace
+
+_Command-line equivalent: None_
+
+By default, all fields in all documents are replicated in each included
+namespace. The `"includeFields"` and `"excludeFields"` can be used to limit
+the fields per namespace. To include only a specific set of fields in a
+namespace, add `"includeFields": <list of fields to include>` to the options.
+To exclude only a specific set of fields in a namespace, add
+`"excludeFields": <list of fields to exclude>` to the options.
+
+**Note:** the `_id` field will always be included. It is not possible to both
+include and exclude fields on the same namespace.
+
+Config file usage:
+
+```json
+{
+  "namespaces": {
+    "included.collection": true,
+    "filtered.collection1": {
+      "includeFields": ["included_field", "included.nested.field"]
+    },
+    "filtered.collection2": {
+      "excludeFields": ["excluded_field", "excluded.nested.field"]
+    },
+    "filtered_database.*": {
+      "includeFields": ["included_field", "included.nested.field"]
+    },
+    "filtered_renamed_database.*": {
+      "rename": "new_filtered_database.*",
+      "includeFields": ["included_field", "included.nested.field"]
+    }
+  }
+}
+```
+
+### Configure Namespaces pre 2.5.0
+
 #### `namespaces.include`
 
 _Command-line equivalent: `-n`, `--namespace-set`_
 
 _Default: all namespaces_
 
-List of collections to read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will replicate all namespaces except for system and GridFS collections. Each namespace may contain a single wildcard (`*`) which matches any characters. For example, `db_*.foo` matches `db_bar.foo` and `db_a.foo`.
+**_DEPREPCATED in 2.5.0:_** List of collections to read from MongoDB.
+Collection names should be given as `database_name.collection_name`.
+By default, Mongo Connector will replicate all namespaces except for
+system and GridFS collections.
 
-Usage Examples: `-n test.test,alpha.*,db_*.foo` on the command line or `["test.test", "alpha.*", "db_*.foo"]` in a config file.
+Usage Examples: `-n test.test,alpha.bar,db_1.foo` on the command line
+or `["test.test", "alpha.bar", "db_1.foo"]` in a config file.
 
 #### `namespaces.exclude`
 
@@ -268,9 +424,12 @@ _Command-line equivalent: `-x`, `--exclude-namespace-set`_
 
 _Default: no namespaces_
 
-List of collections to not read from MongoDB. Collection names should be given as `database_name.collection_name`. By default, Mongo Connector will not exclude any name. Each namespace may contain a single wildcard (`*`) which matches any characters. For example, `db_*.foo` matches `db_bar.foo` and `db_a.foo`.
+**_DEPREPCATED in 2.5.0:_** List of collections to not read from MongoDB.
+Collection names should be given as `database_name.collection_name`.
+By default, Mongo Connector will not exclude any name.
 
-Usage Examples: `-x test.test,alpha.*,db_*.foo` on the command line or `["test.test", "alpha.*", "db_*.foo"]` in a config file.
+Usage Examples: `-x test.test,alpha.bar,db_1.foo` on the command line
+or `["test.test", "alpha.bar", "db_1.foo"]` in a config file.
 
 #### `namespaces.mapping`
 
@@ -278,20 +437,31 @@ _Command-line equivalent: `-g`, `--dest-namespace-set`_
 
 _Default: no mapping_
 
-Comma-separated list of new names to use for each collection. By default, no renaming will occur. If the source namespace contains a wildcard (`*`), then the destination must also contain a wildcard (`*`) which will be replaced during the renaming. Consider for example this config:
+**_DEPREPCATED in 2.5.0:_** Comma-separated list of new names to use
+for each collection. Each namespace provided in `namespaces.include`
+will be renamed respectively at the destination according to this list.
+This option may only be used with `namespaces.include`, and both
+options must include the same number of names. By default, no renaming
+will occur. For example:
 
 ```json
 {
   "namespaces": {
+    "include": ["company.employees"],
     "mapping": {
-      "company.*": "company.new_*"
+      "company.employees": "company.new_employees"
     }
   }
 }
 ```
-The `company.employees` collection from MongoDB, will be renamed and sent to the target system as `company.new_employees` instead.
 
-Note that when replicating to Elasticsearch, the MongoDB database name, which will become the Elasticsearch index name, is always made lowercase.
+Command line usage: `-n company.employees -g company.new_employees`
+
+The `company.employees` collection from MongoDB, will be renamed
+and sent to the target system as `company.new_employees` instead.
+
+Note that when replicating to Elasticsearch, the MongoDB database name,
+which will become the Elasticsearch index name, is always made lowercase.
 
 #### `namespaces.gridfs`
 
@@ -299,7 +469,10 @@ _Command-line equivalent: `--gridfs-set`_
 
 _Default: empty_
 
-Comma-separated list of GridFS root collections. For example, if GridFS metadata is stored in the `test.fs.files` collection, and chunks are stored in the `test.fs.chunks` collection, pass `test.fs` as the namespace. To include all GridFS collections in the `test` database, pass `test.*` as the namespace.
+**_DEPREPCATED in 2.5.0:_** Comma-separated list of GridFS root
+collections. For example, if GridFS metadata is stored in the
+`test.fs.files` collection, and chunks are stored in the `test.fs.chunks`
+collection, pass `test.fs` as the namespace.
 
 ### Configure DocManagers
 
