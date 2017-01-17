@@ -277,14 +277,14 @@ Example:
 ```json
 {
   "namespaces": {
-    "excluded.collection": false,
+    "db.excluded_collection": false,
     "excluded_database.*": false,
     "*.exclude_collection_from_every_database": false,
   }
 }
 ```
 
-Command line: `-x 'excluded.collection,excluded_database.*,*.exclude_collection_from_every_database'`
+Command line: `-x 'db.excluded_collection,excluded_database.*,*.exclude_collection_from_every_database'`
 
 #### Including Namespaces
 
@@ -300,14 +300,14 @@ Config file usage:
 ```json
 {
   "namespaces": {
-    "included.collection1": true,
-    "included.collection2": {},
-    "included_wildcard.*": true
+    "db.included_collection1": true,
+    "db.included_collection2": {},
+    "included_wildcard_db.*": true
   }
 }
 ```
 
-Command line usage: `-n 'included.collection1,included.collection2,included_wildcard.*'`
+Command line usage: `-n 'db.included_collection1,db.included_collection2,included_wildcard_db.*'`
 
 #### Renaming Namespaces
 
@@ -327,12 +327,12 @@ Config file usage:
 ```json
 {
   "namespaces": {
-    "renamed.collection1": "something.else1",
-    "renamed.collection2": {
-      "rename": "something.else2"
+    "renamed_database.collection1": "new_database.new_collection1",
+    "renamed_database.collection2": {
+      "rename": "new_database.new_collection2"
     },
-    "renamed_wildcard.*": {
-      "rename": "new_name.*"
+    "renamed_wildcard_db.*": {
+      "rename": "new_database_name.*"
     }
   }
 }
@@ -357,13 +357,13 @@ Config file usage:
 ```json
 {
   "namespaces": {
-    "gridfs.collection": {"gridfs": true},
-    "gridfs_wildcard.*": {"gridfs": true}
+    "gridfs_db.collection": {"gridfs": true},
+    "gridfs_wildcard_db.*": {"gridfs": true}
   }
 }
 ```
 
-Command line usage: `--gridfs-set 'gridfs.collection,gridfs_wildcard.*'`
+Command line usage: `--gridfs-set 'gridfs_db.collection,gridfs_wildcard_db.*'`
 
 #### Filtering Documents per Namespace
 
@@ -384,11 +384,11 @@ Config file usage:
 ```json
 {
   "namespaces": {
-    "included.collection": true,
-    "filtered.collection1": {
+    "db.included_collection": true,
+    "db.filtered_collection1": {
       "includeFields": ["included_field", "included.nested.field"]
     },
-    "filtered.collection2": {
+    "db.filtered_collection2": {
       "excludeFields": ["excluded_field", "excluded.nested.field"]
     },
     "filtered_database.*": {
