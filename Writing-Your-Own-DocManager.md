@@ -2,7 +2,7 @@ This page details how to write your own `DocManager` class, which allows you to 
 
 ### Step 1: Write the Code
 
-The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/10gen-labs/mongo-connector/blob/2.0-dev/mongo_connector/doc_managers/doc_manager_base.py):
+The first step to creating your own DocManager is to create a new Python module `my_doc_manager.py` and define a class called `DocManager`. All DocManagers inherit from [`DocManagerBase`](https://github.com/mongodb-labs/mongo-connector/blob/master/mongo_connector/doc_managers/doc_manager_base.py):
 
     # filename: my_doc_manager.py
 
