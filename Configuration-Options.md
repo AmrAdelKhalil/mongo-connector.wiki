@@ -73,7 +73,7 @@ Number of records processed from the oplog before updating the timestamp file.
 
 _Command-line equivalent: `-v`, `--verbose`_
 
-_Default: 0_
+_Default: 1 (only output warnings and errors)_
 
 The verbosity of Mongo Connector. Note that the command-line option only turns on/off debug-level logging. In the config file, `verbosity` may be set according to the following table:
 
