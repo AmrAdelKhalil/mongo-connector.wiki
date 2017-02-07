@@ -379,6 +379,9 @@ To exclude only a specific set of fields in a namespace, add
 **Note:** the `_id` field will always be included. It is not possible to both
 include and exclude fields on the same namespace.
 
+**Note:** mongo-connector does not support filtering fields inside arrays, you
+can only include or exclude the entire array field.
+
 Config file usage:
 
 ```json
