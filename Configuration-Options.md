@@ -247,7 +247,7 @@ _Default: ignored_
 
 Policy for validating SSL certificates provided from the other end of the connection (i.e., to MongoDB). Must be one of:
 - **required** - Require and validate the remote certificate.
-- **optional** - Validate the remote certificate only if one is provided.
+- **optional** - The same as **required**, unless the server was configured to use anonymous ciphers.
 - **ignored** - Remote SSL certificates are ignored completely.
 
 ### Configure Namespaces
