@@ -57,20 +57,13 @@ Mongo Connector authenticates only as one user. The simplest way to get mongo-co
           roles: ["backup"]
         })
 
-The combination of the [clusterManager](http://docs.mongodb.org/manual/reference/built-in-roles/#clusterManager) and [readAnyDatabase](http://docs.mongodb.org/manual/reference/built-in-roles/#readAnyDatabase) roles also includes all the privileges that the Mongo Connector user requires:
-
-        $ mongo
-        replset:PRIMARY> db.getSiblingDB("admin").createUser({
-          user: "mongo-connector-username",
-          pwd: "password",
-          roles: ["clusterManager", "readAnyDatabase"]
-        })
+**NOTE:** With a sharded cluster, the mongo-connector user must be created on a mongos AND separately on each shard. This enables mongo-connector to authenticate to the cluster as a whole and to each shard individually.
 
 The following table explains what [privileges](http://docs.mongodb.org/manual/reference/privilege-actions/) are needed and what the [built-in role](http://docs.mongodb.org/manual/reference/built-in-roles/) for MongoDB grants this privilege:
 
 |Privilege Needed                     |Reason                                                                              |Built-in Role                                         |
 |-------------------------------------|------------------------------------------------------------------------------------|------------------------------------------------------|
-|[`listShards`][listShards]  |Required if the source is a sharded cluster.  | [`backup`][backup] or [`clusterManager`][clusterManager]                    |
+|[`find`][find] on the `config.shards` collection |Required if the source is a sharded cluster.  | [`backup`][backup] or [`clusterMonitor`][clusterMonitor]                    |
 |[`listDatabases`][listDatabases] |Required to determine what databases to read from if no `--namespace-set` is given. |[`backup`][backup] or [`readAnyDatabase`][readAnyDatabase] |
 |[`find`][find] on the `local.oplog.rs` collection |Required for tailing the oplog. | [`backup`][backup] or [`clusterManager`][clusterManager] and [`readAnyDatabase`][readAnyDatabase] or [`read@local`][read] |
 |[`find`][find] | Required to read the specified collections given in `--namespace-set`. | [`backup`][backup] or [`read`][read] or [`readAnyDatabase`][readAnyDatabase]|
@@ -80,6 +73,7 @@ The following table explains what [privileges](http://docs.mongodb.org/manual/re
 [find]: http://docs.mongodb.org/manual/reference/privilege-actions/#authr.find
 [backup]: http://docs.mongodb.org/manual/reference/built-in-roles/#backup
 [clusterManager]: http://docs.mongodb.org/manual/reference/built-in-roles/#clusterManager
+[clusterMonitor]: http://docs.mongodb.org/manual/reference/built-in-roles/#clusterMonitor
 [readAnyDatabase]: http://docs.mongodb.org/manual/reference/built-in-roles/#readAnyDatabase
 [read]: http://docs.mongodb.org/manual/reference/built-in-roles/#read
 
