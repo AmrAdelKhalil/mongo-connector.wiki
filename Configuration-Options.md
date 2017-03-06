@@ -514,7 +514,7 @@ _Command-line equivalent: `-u`, `--unique-key`_
 
 _Default: _id_
 
-What to call the `_id` field in a MongoDB document. This is useful for certain systems that call their primary key something else (e.g., Solr uses `id` instead).
+What to call the `_id` field from the MongoDB document in the target system. This is useful for certain systems that call their primary key something else (e.g., Solr uses `id` instead) or when the primary key field is configurable (e.g., Elasticsearch's [_id path mapping](https://www.elastic.co/guide/en/elasticsearch/reference/1.5/mapping-id-field.html#_path)).
 
 #### `docManagers.<index>.autoCommitInterval`
 
