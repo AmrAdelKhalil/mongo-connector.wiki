@@ -59,7 +59,7 @@ _Command-line equivalent: `--no-dump`_
 
 _Default: `false`_
 
-Do not dump collections from MongoDB to the remote system prior to tailing the MongoDB oplog.
+Do not dump collections from MongoDB to the remote system prior to tailing the MongoDB oplog. With this option, mongo-connector starts tailing the oplog from the *oldest* entry in the oplog.
 
 #### `batchSize`
 
