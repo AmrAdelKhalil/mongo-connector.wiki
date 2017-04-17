@@ -78,3 +78,35 @@ The following table explains what [privileges](http://docs.mongodb.org/manual/re
 [read]: http://docs.mongodb.org/manual/reference/built-in-roles/#read
 
 Note that in order to read the oplog, *the user needs to be defined in the `admin` database*.
+
+### Authentication on the Target System
+
+If the target system has authentication enabled, mongo-connector needs to authenticate in order to read and write data. The way to configure differs on the target doc manager:
+
+#### Mongo Doc Manager
+Use a config file and pass the target authentication information in a MongoDB [connection string](https://docs.mongodb.com/manual/reference/connection-string/):
+
+```js
+{  
+   "docManagers": [
+        {
+            "docManager": "mongo_doc_manager",
+            "targetURL": "mongodb://mongo-connector-target-user:password@localhost:27017",
+        }
+    ]
+}
+```
+
+#### Elasticsearch Doc Managers
+Use a config file and pass the target authentication information in the target URL:
+
+```js
+{  
+   "docManagers": [
+        {
+            "docManager": "elastic2_doc_manager",
+            "targetURL": "mongo-connector-target-user:password@localhost:9200",
+        }
+    ]
+}
+```
