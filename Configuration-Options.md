@@ -1,6 +1,6 @@
-You can use a custom configuration file to specify some options to mongo-connector.
+You can use a custom configuration file to specify some options to mongo-connector-transaction.
 
-This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/mongodb-labs/mongo-connector/blob/master/config.json).  Taking a look at the [tests](https://github.com/mongodb-labs/mongo-connector/blob/master/tests/test_config.py) also might be helpful to understand configuration options.
+This page details all the options that can be specified in Mongo Connector's **configuration file**. You can also look at [an example](https://github.com/AmrAdelKhalil/mongo-connector/blob/master/config.json).  Taking a look at the [tests](https://github.com/AmrAdelKhalil/mongo-connector/blob/master/tests/test_config.py) also might be helpful to understand configuration options.
 
 Mongo Connector uses JSON as the format for its configuration file. We'll use MongoDB "dot-notation" for the configuration option names themselves. For example, we'll use the name `authentication.password` to mean:
 
@@ -16,13 +16,13 @@ Please note that any option that starts with *__* will be ignored. For example,
 
 Will have the *__include* option ignored.
 
-You can tell `mongo-connector` what configuration file to use via the `-c` option (this will also be shown with `--help`). To invoke _mongo-connector_ with a configuration file option, run:
+You can tell `mongo-connector-transaction` what configuration file to use via the `-c` option (this will also be shown with `--help`). To invoke _mongo-connector_ with a configuration file option, run:
 
 ```
-mongo-connector -c config.json
+mongo-connector-transaction -c config.json
 ``` 
 
-(presuming your configuration file is called _config.json_ and it is on the same directory that you are invoking mongo-connector)
+(presuming your configuration file is called _config.json_ and it is on the same directory that you are invoking mongo-connector-transaction)
 
 
 ### Comment Syntax
@@ -59,7 +59,7 @@ _Command-line equivalent: `--no-dump`_
 
 _Default: `false`_
 
-Do not dump collections from MongoDB to the remote system prior to tailing the MongoDB oplog. With this option, mongo-connector starts tailing the oplog from the *oldest* entry in the oplog.
+Do not dump collections from MongoDB to the remote system prior to tailing the MongoDB oplog. With this option, mongo-connector-transaction starts tailing the oplog from the *oldest* entry in the oplog.
 
 #### `batchSize`
 
@@ -320,7 +320,7 @@ The same is true for a wildcard in a database name.
 
 Renamed namespaces can also specify fields to include or exclude.
 
-**Note:** mongo-connector 2.5.0 does not support renaming GridFS collections.
+**Note:** mongo-connector-transaction does not support renaming GridFS collections.
 
 Config file usage:
 
@@ -379,7 +379,7 @@ To exclude only a specific set of fields in a namespace, add
 **Note:** the `_id` field will always be included. It is not possible to both
 include and exclude fields on the same namespace.
 
-**Note:** mongo-connector does not support filtering fields inside arrays, you
+**Note:** mongo-connector-transaction does not support filtering fields inside arrays, you
 can only include or exclude the entire array field.
 
 Config file usage:
@@ -492,11 +492,7 @@ _Default: doc_manager_simulator_
 
 Module name of the DocManager to use. Included in Mongo Connector are `mongo_doc_manager`, `solr_doc_manager`, and `doc_manager_simulator`. To write your own DocManager, see [Writing Your Own DocManager](https://github.com/10gen-labs/mongo-connector/wiki/Writing-Your-Own-DocManager).
 
-The `elastic_doc_manager` is included in mongo-connector versions < 2.3, and only supports Elastic 1.x. For mongo-connector versions >= 2.3, doc managers for Elastic 1.x and 2.x are available as plugins.
-
-Elastic 1.x doc manager: https://github.com/mongodb-labs/elastic-doc-manager
-
-Elastic 2.x doc manager: https://github.com/mongodb-labs/elastic2-doc-manager
+Elastic 2.x doc manager: https://github.com/AmrAdelKhalil/elastic2-doc-manager
 
 #### `docManagers.<index>.targetURL`
 
