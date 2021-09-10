@@ -1,32 +1,32 @@
 This document encompasses many of the frequently asked questions (FAQs) about Mongo Connector.
 
-- [How do I re-sync all data from scratch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-re-sync-all-data-from-scratch)
-- [What versions of MongoDB are supported by Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-versions-of-mongodb-are-supported-by-mongo-connector)
-- [My oplog progress file always seems really out of date. What's going on?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
-- [Why are some fields in my MongoDB documents not appearing in Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-not-appearing-in-solr)
-- [What is the `mongodb_meta` index in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#what-is-the-mongodb_meta-index-in-elasticsearch)
-- [Why are my documents empty in Elasticsearch? Why are updates not happening in Elasticsearch?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#why-are-my-documents-empty-in-elasticsearch-why-are-updates-not-happening-in-elasticsearch)
-- [How many threads does Mongo Connector start?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-many-threads-does-mongo-connector-start)
-- [How do I increase the speed of Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-do-i-increase-the-speed-of-mongo-connector)
-- [Does Mongo Connector support dynamic schemas for Solr?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#does-mongo-connector-support-dynamic-schemas-for-solr)
-- [How can I load several Solr cores with Mongo Connector?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
-- [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-im-getting-the-error-readmerst-no-such-file-or-directory)
-- [Can I run more than one instance of `mongo-connector` at the same time?](https://github.com/10gen-labs/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-at-the-same-time)
-- [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-without-internet-access)
+- [How do I re-sync all data from scratch?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#how-do-i-re-sync-all-data-from-scratch)
+- [What versions of MongoDB are supported by Mongo Connector?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#what-versions-of-mongodb-are-supported-by-mongo-connector-transaction)
+- [My oplog progress file always seems really out of date. What's going on?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#my-oplog-progress-file-always-seems-really-out-of-date-whats-going-on)
+- [Why are some fields in my MongoDB documents not appearing in Solr?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#why-are-some-fields-in-my-mongodb-documents-not-appearing-in-solr)
+- [What is the `mongodb_meta` index in Elasticsearch?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#what-is-the-mongodb_meta-index-in-elasticsearch)
+- [Why are my documents empty in Elasticsearch? Why are updates not happening in Elasticsearch?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#why-are-my-documents-empty-in-elasticsearch-why-are-updates-not-happening-in-elasticsearch)
+- [How many threads does Mongo Connector start?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#how-many-threads-does-mongo-connector-start)
+- [How do I increase the speed of Mongo Connector?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#how-do-i-increase-the-speed-of-mongo-connector)
+- [Does Mongo Connector support dynamic schemas for Solr?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#does-mongo-connector-support-dynamic-schemas-for-solr)
+- [How can I load several Solr cores with Mongo Connector?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#how-can-i-load-several-solr-cores-with-mongo-connector)
+- [I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#i-cant-install-mongo-connector-transaction-im-getting-the-error-readmerst-no-such-file-or-directory)
+- [Can I run more than one instance of `mongo-connector-transaction` at the same time?](https://github.com/AmrAdelKhalil/mongo-connector/wiki/FAQ#can-i-run-more-than-one-instance-of-mongo-connector-transaction-at-the-same-time)
+- [How can I install Mongo Connector without internet access?](#how-can-i-install-mongo-connector-transaction-without-internet-access)
 - [Why is the last entry already processed,  Up to date, while using namespace command line args, even though collections are not synced to destination?](#why-is-the-last-entry-already-processed--up-to-date-while-using-namespace-command-line-args-even-though-collections-are-not-synced-to-destination)
-- [Why can't I use Mongo Connector with only the mongos?](#why-cant-i-use-mongo-connector-with-only-the-mongos)
-- [Using Mongo Connector with Docker] (#using-mongo-connector-with-docker)
+- [Why can't I use Mongo Connector with only the mongos?](#why-cant-i-use-mongo-connector-transaction-with-only-the-mongos)
+- [Using Mongo Connector with Docker] (#using-mongo-connector-transaction-with-docker)
 - [`InvalidBSON: date value out of range`](#invalidbson-date-value-out-of-range)
 
 ### How do I re-sync all data from scratch?
 
-1. Stop `mongo-connector`.
-2. Delete the [oplog progress file](https://github.com/10gen-labs/mongo-connector/wiki/Oplog-Progress-File).
-3. Restart `mongo-connector`.
+1. Stop `mongo-connector-transaction`.
+2. Delete the [oplog progress file](https://github.com/AmrAdelKhalil/mongo-connector/wiki/Oplog-Progress-File).
+3. Restart `mongo-connector-transaction`.
 
 ### What versions of MongoDB are supported by Mongo Connector?
 
-`mongo-connector` is compatible with MongoDB >= 2.4.x. Mongo Connector may work with versions of MongoDB prior to 2.4.x, but this has not been tested.
+`mongo-connector-transaction` is compatible with MongoDB >= 2.4.x. Mongo Connector may work with versions of MongoDB prior to 2.4.x, but this has not been tested.
 
 ### My oplog progress file always seems really out of date. What's going on?
 
@@ -34,7 +34,7 @@ Mongo Connector updates the oplog progress file (called `oplog.timestamp`, by de
 
 Instead, Mongo Connector provides the `--batch-size` option with which you can specify the maximum number of documents Mongo Connector may process before having to record its progress. For example, if you wanted to make sure that Mongo Connector records its progress at least every 100 operations in the oplog, you could run:
 
-    mongo-connector -m <source host/port> -t <destination host/port> --batch-size=100
+    mongo-connector-transaction -m <source host/port> -t <destination host/port> --batch-size=100
 
 ### Why are some fields in my MongoDB documents not appearing in Solr?
 
@@ -59,23 +59,23 @@ Mongo Connector starts one thread for each oplog (i.e., each replica set), and a
 ### How do I increase the speed of Mongo Connector?
 
 1. Increase the value for
-   [`--auto-commit-interval`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexautocommitinterval)
+   [`--auto-commit-interval`](https://github.com/AmrAdelKhalil/mongo-connector/wiki/Configuration-Options#docmanagersindexautocommitinterval)
    (or, even better, don't specify it at all and let it be `None`). Setting this
    value higher means we don't need to refresh the remote system as often and
    can save time. Leaving this option out entirely leaves when to refresh
    indexes up to the remote indexing system itself. Most indexing systems have
    some way to configure this.
 2. If you need only to replicate certain collections, use the
-   [`--namespace-set`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#namespacesinclude)
+   [`--namespace-set`](https://github.com/AmrAdelKhalil/mongo-connector/wiki/Configuration-Options#namespacesinclude)
    option to specify these. You can also run separate instances of Mongo
    Connector, each with a single namespace to replicate, so that you can
    replicate those namespaces in parallel. Note that this may mean that some
    collections may be further ahead/behind others, especially if the number of
    operations is unbalanced across these collections.
-3. You can increase the value for [`--batch-size`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#batchsize), or leave it out, so that Mongo
+3. You can increase the value for [`--batch-size`](https://github.com/AmrAdelKhalil/mongo-connector/wiki/Configuration-Options#batchsize), or leave it out, so that Mongo
    Connector records its timestamp less frequently.
 4. You can increase the value for the
-   [`bulkSize`](https://github.com/10gen-labs/mongo-connector/wiki/Configuration-Options#docmanagersindexbulksize)
+   [`bulkSize`](https://github.com/AmrAdelKhalil/mongo-connector/wiki/Configuration-Options#docmanagersindexbulksize)
    for your DocManagers, so that more documents are sent in each request to the
    remote end.
 
@@ -88,7 +88,7 @@ Mongo Connector does not currently support this. However, restarting Mongo Conne
 There are two options:
 
 1. Use multiple `solr_doc_manager`s. When you do this, _all_ MongoDB collections go to _all_ cores. This isn't a very common use case.
-2. Use multiple instances of `mongo-connector`, passing the base URL of the core to `docManagers.XXX.targetURL`. This allows you to refine what collections and what fields from each document get sent to each core.
+2. Use multiple instances of `mongo-connector-transaction`, passing the base URL of the core to `docManagers.XXX.targetURL`. This allows you to refine what collections and what fields from each document get sent to each core.
 
 ### I can't install Mongo Connector! I'm getting the error "README.rst: No such file or directory"
 
@@ -96,33 +96,33 @@ Make sure you have a recent version of `setuptools` installed. Any version _afte
 
     pip install --upgrade setuptools
 
-### Can I run more than one instance of `mongo-connector` at the same time?
+### Can I run more than one instance of `mongo-connector-transaction` at the same time?
 
 The short answer is **yes**. However, care must be taken so that multiple
 connectors operate on mutually exclusive sets of namespaces. This is fine:
 
-    mongo-connector -n a.b -g A.B
-    mongo-connector -n c.d -g C.D
+    mongo-connector-transaction -n a.b -g A.B
+    mongo-connector-transaction -n c.d -g C.D
 
 However, the following should be avoided:
 
-    mongo-connector -n a.b -g A.B
-    mongo-connector -n c.d -g A.B
+    mongo-connector-transaction -n a.b -g A.B
+    mongo-connector-transaction -n c.d -g A.B
 
 as well as:
 
-    mongo-connector -n a.b -g A.B
-    mongo-connector -n a.b -g C.D
+    mongo-connector-transaction -n a.b -g A.B
+    mongo-connector-transaction -n a.b -g C.D
 
 ### How can I install Mongo Connector without internet access?
 
 On a server that *does* have internet access:
 
-    python -m pip install --download /path/to/some/dir mongo-connector
+    python -m pip install --download /path/to/some/dir mongo-connector-transaction
 
 Then, on the offline server (which is connected to the first server):
 
-    python -m pip install  --ignore-installed --no-index --find-links /path/to/some/dir mongo-connector
+    python -m pip install  --ignore-installed --no-index --find-links /path/to/some/dir mongo-connector-transaction
 
 **N.B.** Pip is available in standard Python build. However, if your offline
 server runs CentOS 6.x or any older Linux distro with Python 2.6.x, you might
