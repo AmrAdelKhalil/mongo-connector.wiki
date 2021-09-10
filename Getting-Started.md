@@ -15,11 +15,11 @@ This page explains how to get started using Mongo Connector to replicate operati
 
 4. **Start up Mongo Connector with the DocManager appropriate for your target system:**
 
-        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
+        mongo-connector-transaction -m localhost:27017 -t http://localhost:8983/solr -d solr_doc_manager
 
     old usage (before 2.0 release):
 
-        mongo-connector -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
+        mongo-connector-transaction -m localhost:27017 -t http://localhost:8983/solr -d doc_managers/solr_doc_manager.py
 
 At this point, Mongo Connector is tailing your MongoDB replica set's [oplog](http://docs.mongodb.org/manual/core/replica-set-oplog/) and is ready to replicate to the external database (Solr, in this example).
 
